@@ -1,4 +1,4 @@
-/* Complementary Tetris grid and utility styles */
+/* Executive static modular visual (zero WebGL / zero JS animation, GitHub Pages safe) */
 .glass-panel {
     background: var(--surface);
 }
@@ -12,35 +12,147 @@
     margin-top: 20px;
 }
 
-.pixel-avatar {
-    display: none;
+.module-board {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 26px;
+    min-height: 420px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
 }
 
-/* Fallback CSS Tetromino stack when WebGL is unavailable */
-.fallback-tetris {
+.module-board-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.module-board-top strong {
+    color: var(--accent-cyan);
+    font-weight: 500;
+}
+
+.tetris-matrix-wrap {
     display: grid;
-    grid-template-columns: repeat(4, 34px);
-    grid-template-rows: repeat(4, 34px);
+    place-items: center;
+    padding: 18px 12px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line);
+    background: var(--stage-bg);
+}
+
+.tetris-matrix {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(22px, 34px));
+    grid-template-rows: repeat(6, minmax(22px, 34px));
+    gap: 6px;
+}
+
+.tm-cell {
+    display: block;
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.18);
+}
+
+html[data-theme="light"] .tm-cell {
+    border-color: rgba(11, 19, 36, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -2px 0 rgba(11, 19, 36, 0.12);
+}
+
+.tm-empty {
+    background: var(--line);
+    opacity: 0.22;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.tm-cyan { background: var(--accent-cyan); }
+.tm-cobalt { background: var(--accent-cobalt); }
+.tm-indigo { background: var(--accent-indigo); }
+.tm-violet { background: var(--accent-violet); }
+.tm-teal { background: var(--accent-teal); }
+.tm-emerald { background: var(--accent-emerald); }
+.tm-amber { background: var(--accent-amber); }
+.tm-coral { background: var(--accent-coral); }
+
+.board-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+}
+
+.board-metric {
+    display: flex;
+    flex-direction: column;
     gap: 4px;
 }
 
-.fallback-tetris span {
-    border-radius: 3px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+.board-metric strong {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
 }
 
-html[data-theme="light"] .fallback-tetris span {
-    border-color: rgba(15, 23, 42, 0.22);
+.board-metric span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.35;
+    color: var(--muted);
 }
 
-.ft-empty {
-    background: transparent;
-    border-color: transparent !important;
+.seo-topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--ink-secondary);
 }
 
-.ft-cyan { background: var(--accent-cyan); }
-.ft-amber { background: var(--accent-amber); }
-.ft-violet { background: var(--accent-violet); }
-.ft-emerald { background: var(--accent-emerald); }
-.ft-cobalt { background: var(--accent-cobalt); }
-.ft-coral { background: var(--accent-coral); }
+.seo-topics .sep {
+    color: var(--accent-cyan);
+}
+
+@media (max-width: 520px) {
+    .module-board {
+        padding: 18px;
+        min-height: auto;
+    }
+
+    .tetris-matrix {
+        grid-template-columns: repeat(8, minmax(18px, 28px));
+        grid-template-rows: repeat(6, minmax(18px, 28px));
+        gap: 4px;
+    }
+
+    .board-metrics {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .board-metric strong {
+        font-size: 1.3rem;
+    }
+}

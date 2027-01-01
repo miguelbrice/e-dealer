@@ -4,35 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#070b14">
-    <meta name="description" content="Capacidades, iniciativas y líneas operativas de miguelbrice.">
-    <title>miguelbrice | Iniciativas y Servicios</title>
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Servicios de desarrollo Full Stack, SEO técnico, gestión de tráfico pago SEM, diseño corporativo y consultoría de negocio de Miguel Briceño (@miguelbrice).">
+    <meta name="keywords" content="servicios digitales, desarrollo Full Stack, SEO técnico, SEM, tráfico pago, producción audiovisual, diseño gráfico corporativo, estrategia de negocio, miguelbrice">
+    <title>miguelbrice | Iniciativas, Servicios Full Stack y SEO/SEM</title>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="miguelbrice">
+    <meta property="og:title" content="miguelbrice | Iniciativas, Servicios Full Stack y SEO/SEM">
+    <meta property="og:description" content="Soluciones integradas de desarrollo digital, posicionamiento SEO/SEM y comunicación de marca bajo acuerdos de nivel claros.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="miguelbrice | Iniciativas, Servicios Full Stack y SEO/SEM">
+    <meta name="twitter:description" content="Soluciones integradas de desarrollo digital, posicionamiento SEO/SEM y comunicación de marca.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=20270102">
-    <link rel="stylesheet" href="assets/css/components.css?v=20270102">
+    <link rel="stylesheet" href="assets/css/main.css?v=20270103">
+    <link rel="stylesheet" href="assets/css/components.css?v=20270103">
     <script>
         (function () {
             try {
                 var t = localStorage.getItem('site-theme') || 'dark';
                 document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+                var canonical = document.createElement('link');
+                canonical.rel = 'canonical';
+                canonical.href = window.location.origin + window.location.pathname;
+                document.head.appendChild(canonical);
             } catch (e) {}
         })();
     </script>
-    <script type="importmap">
+    <script type="application/ld+json">
         {
-            "imports": {
-                "three": "/vendor/three/three.module.js",
-                "three/addons/": "/vendor/three-addons/"
-            }
+            "@context": "https://schema.org",
+            "@type": "ProfessionalService",
+            "name": "miguelbrice — Iniciativas y Servicios",
+            "provider": {
+                "@type": "Person",
+                "name": "Miguel Briceño",
+                "alternateName": "@miguelbrice"
+            },
+            "serviceType": [
+                "Gestión de tráfico pago (SEM)",
+                "Producción audiovisual",
+                "Diseño gráfico corporativo",
+                "Producción musical",
+                "Desarrollo Full Stack y SEO técnico",
+                "Estrategia y fundamentos de negocio"
+            ]
         }
     </script>
 </head>
-<body data-page="servicos" data-title="miguelbrice | Iniciativas y Servicios">
-    <div class="page-transition" aria-hidden="true"></div>
-    <div class="scene--aurora" aria-hidden="true"></div>
-    <canvas id="cosmos-bg" aria-hidden="true"></canvas>
+<body data-page="servicos">
     <div class="scene--grid" aria-hidden="true"></div>
 
     <main class="page-shell">
@@ -80,13 +102,13 @@
         <section class="section-heading">
             <span class="eyebrow" data-i18n="servicesEyebrow">Servicios</span>
             <h1 class="section-title" data-i18n="servicesTitle">Capacidades y líneas operativas</h1>
-            <p class="section-lead" data-i18n="servicesLead">Ejecución estructurada bajo acuerdos definidos, seguimiento por videollamada y entregables medidos en fechas y porcentajes.</p>
+            <p class="section-lead" data-i18n="servicesLead">Soluciones integradas de desarrollo digital, posicionamiento SEO/SEM y comunicación de marca bajo acuerdos de nivel claros.</p>
         </section>
 
         <section class="service-grid">
             <article class="service-card">
                 <span class="service-index">01</span>
-                <h3 data-i18n="serviceTraffic">Gestión de tráfico pago</h3>
+                <h3 data-i18n="serviceTraffic">Gestión de tráfico pago (SEM)</h3>
             </article>
 
             <article class="service-card">
@@ -96,7 +118,7 @@
 
             <article class="service-card">
                 <span class="service-index">03</span>
-                <h3 data-i18n="serviceDesign">Diseño gráfico</h3>
+                <h3 data-i18n="serviceDesign">Diseño gráfico corporativo</h3>
             </article>
 
             <article class="service-card">
@@ -106,23 +128,23 @@
 
             <article class="service-card">
                 <span class="service-index">05</span>
-                <h3 data-i18n="serviceFullStack">Desarrollo Full Stack</h3>
+                <h3 data-i18n="serviceFullStack">Desarrollo Full Stack y SEO técnico</h3>
             </article>
 
             <article class="service-card">
                 <span class="service-index">06</span>
-                <h3 data-i18n="serviceBusiness">Fundamentos de negocio</h3>
+                <h3 data-i18n="serviceBusiness">Estrategia y fundamentos de negocio</h3>
             </article>
         </section>
 
         <section class="cta-band" aria-label="Contacto directo">
             <div>
-                <h2 data-i18n="ctaBandTitle">Coordinar una reunión</h2>
-                <p data-i18n="ctaBandText">Solicite la revisión del perfil técnico o agende una videollamada para evaluar alcance, cronograma y disponibilidad.</p>
+                <h2 data-i18n="ctaBandTitle">Abierto a oportunidades estratégicas</h2>
+                <p data-i18n="ctaBandText">Disponible para contratación laboral, desarrollo de software, consultoría SEO/SEM, capital semilla y colaboraciones corporativas. Agende una videollamada ejecutiva.</p>
             </div>
             <div class="cta-band-actions">
                 <a class="button button--primary" href="https://www.instagram.com/miguelbrice/" target="_blank" rel="noreferrer" data-i18n="ctaInstagram">Seguir en Instagram: @miguelbrice</a>
-                <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20conversaci%C3%B3n." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
+                <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20reuni%C3%B3n%20ejecutiva." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
             </div>
         </section>
 
@@ -136,8 +158,7 @@
         </footer>
     </main>
 
-    <script src="assets/js/router.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script type="module" src="assets/js/cosmos3d.js"></script>
+    <script src="assets/js/router.js?v=20270103"></script>
+    <script src="assets/js/app.js?v=20270103"></script>
 </body>
 </html>

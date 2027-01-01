@@ -4,35 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#070b14">
-    <meta name="description" content="Perfil profesional de miguelbrice. Desarrollo de sistemas, aplicativos web y aplicaciones celulares bajo gestión directa, videollamadas y seguimiento por porcentaje y fechas.">
-    <title>miguelbrice | Inicio</title>
+    <meta name="robots" content="index, follow">
+    <meta name="description" content="Miguel Briceño (@miguelbrice): desarrollo de software, aplicaciones web y móviles, SEO/SEM y gestión de proyectos digitales. Abierto a contratación y alianzas.">
+    <meta name="keywords" content="Miguel Briceño, miguelbrice, desarrollo de software, aplicaciones web, aplicaciones móviles, Full Stack, SEO, SEM, tráfico pago, arquitectura de sistemas, consultoría digital, capital semilla, alianzas estratégicas">
+    <meta name="author" content="Miguel Briceño (@miguelbrice)">
+    <title>miguelbrice | Desarrollo de Software, Web y Soluciones Digitales</title>
+    <meta property="og:type" content="profile">
+    <meta property="og:site_name" content="miguelbrice">
+    <meta property="og:title" content="miguelbrice | Desarrollo de Software, Web y Soluciones Digitales">
+    <meta property="og:description" content="Consultoría y ejecución técnica en desarrollo de software, plataformas web, apps móviles y estrategia SEO/SEM. Abierto a oportunidades laborales, contratos e inversión.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="miguelbrice | Desarrollo de Software, Web y Soluciones Digitales">
+    <meta name="twitter:description" content="Consultoría y ejecución técnica en desarrollo de software, plataformas web, apps móviles y estrategia SEO/SEM.">
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=20270102">
-    <link rel="stylesheet" href="assets/css/components.css?v=20270102">
+    <link rel="stylesheet" href="assets/css/main.css?v=20270103">
+    <link rel="stylesheet" href="assets/css/components.css?v=20270103">
     <script>
         (function () {
             try {
                 var t = localStorage.getItem('site-theme') || 'dark';
                 document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+                var canonical = document.createElement('link');
+                canonical.rel = 'canonical';
+                canonical.href = window.location.origin + window.location.pathname;
+                document.head.appendChild(canonical);
             } catch (e) {}
         })();
     </script>
-    <script type="importmap">
+    <script type="application/ld+json">
         {
-            "imports": {
-                "three": "/vendor/three/three.module.js",
-                "three/addons/": "/vendor/three-addons/"
-            }
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Miguel Briceño",
+            "alternateName": "@miguelbrice",
+            "jobTitle": "Desarrollador de Software y Gestor de Proyectos Digitales",
+            "email": "mailto:miguelbrice@gmail.com",
+            "telephone": "+5548984330906",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Tubarão",
+                "addressRegion": "Santa Catarina",
+                "addressCountry": "BR"
+            },
+            "sameAs": [
+                "https://www.instagram.com/miguelbrice/",
+                "https://linkedin.com/in/miguelbrice"
+            ],
+            "knowsAbout": [
+                "Desarrollo de Software",
+                "Aplicaciones Web",
+                "Desarrollo de Aplicaciones Móviles",
+                "SEO",
+                "SEM",
+                "Gestión de Tráfico Pago",
+                "Full Stack"
+            ]
         }
     </script>
 </head>
-<body data-page="inicio" data-title="miguelbrice | Inicio">
-    <div class="page-transition" aria-hidden="true"></div>
-    <div class="scene--aurora" aria-hidden="true"></div>
-    <canvas id="cosmos-bg" aria-hidden="true"></canvas>
+<body data-page="inicio">
     <div class="scene--grid" aria-hidden="true"></div>
 
     <main class="page-shell">
@@ -79,34 +112,56 @@
 
         <section class="hero-grid">
             <article class="hero-copy">
-                <span class="eyebrow" data-i18n="heroEyebrow">Perfil profesional</span>
-                <h1><span class="hero-gradient-word" data-i18n="mainTitleAccent">Desarrollo con método y trazabilidad.</span></h1>
-                <p class="hero-text" data-i18n="mainText">Desarrollo de software y soluciones web bajo gestión directa, no automatizada al 100 % por IA. Seguimiento mediante videollamada, reportes de avance por porcentaje y fechas comprometidas.</p>
+                <span class="eyebrow" data-i18n="heroEyebrow">Perfil ejecutivo · Tecnología y negocios</span>
+                <h1><span class="hero-gradient-word" data-i18n="mainTitleAccent">Desarrollo de software, web y soluciones digitales.</span></h1>
+                <p class="hero-text" data-i18n="mainText">Consultoría y ejecución técnica orientada a oportunidades laborales, proyectos por contrato, inversión de capital semilla y alianzas estratégicas. Gestión directa con indicadores de avance (KPIs), hitos verificables y entrega continua.</p>
 
                 <div class="hero-actions">
                     <a class="button button--primary" href="https://www.instagram.com/miguelbrice/" target="_blank" rel="noreferrer" data-i18n="ctaInstagram">Seguir en Instagram: @miguelbrice</a>
-                    <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20conversaci%C3%B3n." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
+                    <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20reuni%C3%B3n%20ejecutiva." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
+                </div>
+
+                <div class="seo-topics" aria-label="Áreas clave">
+                    <span data-i18n="seoTopic1">Desarrollo Full Stack</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span data-i18n="seoTopic2">Aplicaciones web y móviles</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span data-i18n="seoTopic3">SEO / SEM y tráfico pago</span>
+                    <span class="sep" aria-hidden="true">/</span>
+                    <span data-i18n="seoTopic4">Alianzas y contratación remota</span>
                 </div>
             </article>
 
-            <aside class="cosmos-stage" data-cosmos-stage aria-label="Estructura 3D estilo Tetris interactiva">
-                <div class="cosmos-stage-top">
-                    <span data-i18n="cosmosLabel">Estructura 3D Tetris</span>
-                    <span data-i18n="cosmosHint">Arquitectura modular</span>
+            <aside class="module-board" aria-label="Matriz visual de arquitectura modular">
+                <div class="module-board-top">
+                    <strong data-i18n="boardLabel">Arquitectura modular</strong>
+                    <span data-i18n="boardTag">Matriz operativa</span>
                 </div>
-                <div class="cosmos-canvas-wrap" data-cosmos-mount></div>
-                <div class="cosmos-fallback" aria-hidden="true">
-                    <div class="fallback-tetris">
-                        <span class="ft-empty"></span><span class="ft-violet"></span><span class="ft-empty"></span><span class="ft-empty"></span>
-                        <span class="ft-violet"></span><span class="ft-violet"></span><span class="ft-violet"></span><span class="ft-amber"></span>
-                        <span class="ft-emerald"></span><span class="ft-emerald"></span><span class="ft-amber"></span><span class="ft-amber"></span>
-                        <span class="ft-cyan"></span><span class="ft-cyan"></span><span class="ft-cyan"></span><span class="ft-cyan"></span>
+
+                <div class="tetris-matrix-wrap" aria-hidden="true">
+                    <div class="tetris-matrix">
+                        <span class="tm-cell tm-empty"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-violet"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-empty"></span>
+                        <span class="tm-cell tm-empty"></span><span class="tm-cell tm-violet"></span><span class="tm-cell tm-violet"></span><span class="tm-cell tm-violet"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-amber"></span><span class="tm-cell tm-amber"></span><span class="tm-cell tm-empty"></span>
+                        <span class="tm-cell tm-teal"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-indigo"></span><span class="tm-cell tm-indigo"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-amber"></span><span class="tm-cell tm-amber"></span><span class="tm-cell tm-coral"></span>
+                        <span class="tm-cell tm-teal"></span><span class="tm-cell tm-teal"></span><span class="tm-cell tm-empty"></span><span class="tm-cell tm-indigo"></span><span class="tm-cell tm-indigo"></span><span class="tm-cell tm-coral"></span><span class="tm-cell tm-coral"></span><span class="tm-cell tm-coral"></span>
+                        <span class="tm-cell tm-emerald"></span><span class="tm-cell tm-emerald"></span><span class="tm-cell tm-teal"></span><span class="tm-cell tm-cobalt"></span><span class="tm-cell tm-cobalt"></span><span class="tm-cell tm-cobalt"></span><span class="tm-cell tm-violet"></span><span class="tm-cell tm-violet"></span>
+                        <span class="tm-cell tm-emerald"></span><span class="tm-cell tm-emerald"></span><span class="tm-cell tm-cyan"></span><span class="tm-cell tm-cyan"></span><span class="tm-cell tm-cyan"></span><span class="tm-cell tm-cyan"></span><span class="tm-cell tm-cobalt"></span><span class="tm-cell tm-violet"></span>
                     </div>
                 </div>
-                <div class="cosmos-dock" role="group" aria-label="Controles de la vista 3D">
-                    <button type="button" data-cosmos-action="orbit" class="is-active" data-i18n="dockOrbit">Torre</button>
-                    <button type="button" data-cosmos-action="equinox" data-i18n="dockEquinox">Plano</button>
-                    <button type="button" data-cosmos-action="pause" data-i18n="dockPause">Pausa</button>
+
+                <div class="board-metrics">
+                    <div class="board-metric">
+                        <strong>03</strong>
+                        <span data-i18n="metricTracks">Líneas técnicas activas</span>
+                    </div>
+                    <div class="board-metric">
+                        <strong>07</strong>
+                        <span data-i18n="metricAssets">Activos digitales registrados</span>
+                    </div>
+                    <div class="board-metric">
+                        <strong>09</strong>
+                        <span data-i18n="metricLanguages">Idiomas disponibles</span>
+                    </div>
                 </div>
             </aside>
         </section>
@@ -117,7 +172,7 @@
             <div class="dossier-head">
                 <span class="section-number" data-i18n="whoIndex">01. Perfil</span>
                 <h2 data-i18n="whoTitle">Quién soy</h2>
-                <p class="dossier-prose" data-i18n="whoText">Soy Miguel Briceño, @miguelbrice en Instagram. Desarrollador de software en formación técnica y gestor de iniciativas digitales radicado en Tubarão, Santa Catarina. Mi línea principal es el desarrollo de sistemas, aplicaciones web y soluciones digitales estructuradas. Disponible para posiciones laborales, alianzas de capital semilla e integración en equipos multidisciplinarios.</p>
+                <p class="dossier-prose" data-i18n="whoText">Soy Miguel Briceño, @miguelbrice en Instagram. Desarrollador de software en formación técnica y gestor de proyectos digitales radicado en Tubarão, Santa Catarina. Mi enfoque abarca arquitectura de sistemas, aplicaciones web, desarrollo móvil y optimización digital para empresas y startups. Abierto a posiciones corporativas, proyectos independientes, rondas de capital semilla e integración en ecosistemas tecnológicos.</p>
             </div>
         </section>
 
@@ -125,23 +180,23 @@
             <div class="dossier-head">
                 <span class="section-number" data-i18n="doIndex">02. Práctica técnica</span>
                 <h2 data-i18n="doTitle">Qué hago</h2>
-                <p class="dossier-prose" data-i18n="doLead">Tres líneas de desarrollo activas en etapa inicial, ejecutadas con disciplina y consistencia:</p>
+                <p class="dossier-prose" data-i18n="doLead">Capacidades orientadas a producto digital, escalabilidad progresiva y resultados medibles:</p>
             </div>
             <div class="intelligence-grid">
                 <article class="pillar-card pillar-card--cyan">
                     <span class="pillar-index">01</span>
                     <h3 data-i18n="pillarSystemsTitle">Programación de Sistemas</h3>
-                    <p data-i18n="pillarSystemsDesc">Diseño lógico, arquitectura modular y fundamentos técnicos orientados a la estabilidad operativa.</p>
+                    <p data-i18n="pillarSystemsDesc">Ingeniería lógica, estructuración modular y documentación técnica orientada a estabilidad operativa y mantenimiento.</p>
                 </article>
                 <article class="pillar-card pillar-card--indigo">
                     <span class="pillar-index">02</span>
                     <h3 data-i18n="pillarWebTitle">Programación de Aplicativos Web</h3>
-                    <p data-i18n="pillarWebDesc">Implementación de plataformas e interfaces web responsivas, estructuradas y listas para validación funcional.</p>
+                    <p data-i18n="pillarWebDesc">Desarrollo de plataformas web responsivas, optimizadas para rendimiento, indexación SEO y validación comercial.</p>
                 </article>
                 <article class="pillar-card pillar-card--amber">
                     <span class="pillar-index">03</span>
                     <h3 data-i18n="pillarMobileTitle">Desarrollo de Aplicaciones Celulares</h3>
-                    <p data-i18n="pillarMobileDesc">Desarrollo aplicado de aplicaciones móviles enfocadas en usabilidad, rendimiento y mantenimiento.</p>
+                    <p data-i18n="pillarMobileDesc">Implementación técnica de aplicaciones móviles centradas en usabilidad, arquitectura limpia y ciclo de mejora continua.</p>
                 </article>
             </div>
         </section>
@@ -154,18 +209,18 @@
             <div class="intelligence-grid">
                 <article class="pillar-card pillar-card--emerald">
                     <span class="pillar-index">01</span>
-                    <h3 data-i18n="trustHumanTitle">Supervisión directa y videollamadas</h3>
-                    <p data-i18n="trustHumanDesc">Cada entregable cuenta con gestión directa, no delegada a procesos 100 % IA. Se realizan sesiones ejecutivas por videollamada.</p>
+                    <h3 data-i18n="trustHumanTitle">Dirección ejecutiva y videollamadas</h3>
+                    <p data-i18n="trustHumanDesc">Interlocución profesional directa durante todo el proyecto mediante sesiones periódicas de revisión y toma de decisiones.</p>
                 </article>
                 <article class="pillar-card pillar-card--violet">
                     <span class="pillar-index">02</span>
-                    <h3 data-i18n="trustMetricsTitle">Reportes con métricas y cronograma</h3>
-                    <p data-i18n="trustMetricsDesc">El seguimiento documenta el porcentaje completado, los hitos pendientes y la fecha estimada de entrega.</p>
+                    <h3 data-i18n="trustMetricsTitle">Control por KPIs y cronograma</h3>
+                    <p data-i18n="trustMetricsDesc">Informes ejecutivos con porcentaje de avance, hitos cumplidos, entregables pendientes y fechas comprometidas.</p>
                 </article>
                 <article class="pillar-card pillar-card--coral">
                     <span class="pillar-index">03</span>
-                    <h3 data-i18n="trustPresenceTitle">Continuidad y rendición de cuentas</h3>
-                    <p data-i18n="trustPresenceDesc">Compromiso formal de disponibilidad, trazabilidad documental y cumplimiento hasta el cierre del alcance acordado.</p>
+                    <h3 data-i18n="trustPresenceTitle">Continuidad y responsabilidad</h3>
+                    <p data-i18n="trustPresenceDesc">Disponibilidad formal, trazabilidad documental y seguimiento riguroso hasta la puesta en producción y cierre.</p>
                 </article>
             </div>
         </section>
@@ -184,12 +239,12 @@
 
         <section class="cta-band" aria-label="Contacto directo">
             <div>
-                <h2 data-i18n="ctaBandTitle">Coordinar una reunión</h2>
-                <p data-i18n="ctaBandText">Solicite la revisión del perfil técnico o agende una videollamada para evaluar alcance, cronograma y disponibilidad.</p>
+                <h2 data-i18n="ctaBandTitle">Abierto a oportunidades estratégicas</h2>
+                <p data-i18n="ctaBandText">Disponible para contratación laboral, desarrollo de software, consultoría SEO/SEM, capital semilla y colaboraciones corporativas. Agende una videollamada ejecutiva.</p>
             </div>
             <div class="cta-band-actions">
                 <a class="button button--primary" href="https://www.instagram.com/miguelbrice/" target="_blank" rel="noreferrer" data-i18n="ctaInstagram">Seguir en Instagram: @miguelbrice</a>
-                <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20conversaci%C3%B3n." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
+                <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20reuni%C3%B3n%20ejecutiva." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
             </div>
         </section>
 
@@ -203,8 +258,7 @@
         </footer>
     </main>
 
-    <script src="assets/js/router.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script type="module" src="assets/js/cosmos3d.js"></script>
+    <script src="assets/js/router.js?v=20270103"></script>
+    <script src="assets/js/app.js?v=20270103"></script>
 </body>
 </html>
