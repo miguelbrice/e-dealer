@@ -1,201 +1,877 @@
 (() => {
     const languageSelect = document.querySelector('[data-language]');
     const translationNodes = document.querySelectorAll('[data-i18n]');
-    const translations = {
+    const themeToggleButtons = document.querySelectorAll('[data-theme-toggle]');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    let currentLang = 'es';
+
+    /* Complete Corporate Profile Dictionaries (9 languages, 100% key parity) */
+    const dictionaries = {
+        es: {
+            navHome: 'Inicio',
+            navAbout: 'Sobre mí',
+            navServices: 'Iniciativas y Servicios',
+            navContact: 'Contacto',
+            heroEyebrow: 'Perfil profesional',
+            mainTitleAccent: 'Desarrollo con método y trazabilidad.',
+            mainText: 'Desarrollo de software y soluciones web bajo gestión directa, no automatizada al 100 % por IA. Seguimiento mediante videollamada, reportes de avance por porcentaje y fechas comprometidas.',
+            ctaInstagram: 'Seguir en Instagram: @miguelbrice',
+            ctaWhatsapp: 'Consultar al WhatsApp +58',
+            cosmosLabel: 'Estructura 3D Tetris',
+            cosmosHint: 'Arquitectura modular',
+            dockOrbit: 'Torre',
+            dockEquinox: 'Plano',
+            dockPause: 'Pausa',
+            whoIndex: '01. Perfil',
+            whoTitle: 'Quién soy',
+            whoText: 'Soy Miguel Briceño, @miguelbrice en Instagram. Desarrollador de software en formación técnica y gestor de iniciativas digitales radicado en Tubarão, Santa Catarina. Mi línea principal es el desarrollo de sistemas, aplicaciones web y soluciones digitales estructuradas. Disponible para posiciones laborales, alianzas de capital semilla e integración en equipos multidisciplinarios.',
+            doIndex: '02. Práctica técnica',
+            doTitle: 'Qué hago',
+            doLead: 'Tres líneas de desarrollo activas en etapa inicial, ejecutadas con disciplina y consistencia:',
+            pillarSystemsTitle: 'Programación de Sistemas',
+            pillarSystemsDesc: 'Diseño lógico, arquitectura modular y fundamentos técnicos orientados a la estabilidad operativa.',
+            pillarWebTitle: 'Programación de Aplicativos Web',
+            pillarWebDesc: 'Implementación de plataformas e interfaces web responsivas, estructuradas y listas para validación funcional.',
+            pillarMobileTitle: 'Desarrollo de Aplicaciones Celulares',
+            pillarMobileDesc: 'Desarrollo aplicado de aplicaciones móviles enfocadas en usabilidad, rendimiento y mantenimiento.',
+            trustIndex: '03. Gobernanza',
+            trustTitle: 'Cómo trabajo',
+            trustHumanTitle: 'Supervisión directa y videollamadas',
+            trustHumanDesc: 'Cada entregable cuenta con gestión directa, no delegada a procesos 100 % IA. Se realizan sesiones ejecutivas por videollamada.',
+            trustMetricsTitle: 'Reportes con métricas y cronograma',
+            trustMetricsDesc: 'El seguimiento documenta el porcentaje completado, los hitos pendientes y la fecha estimada de entrega.',
+            trustPresenceTitle: 'Continuidad y rendición de cuentas',
+            trustPresenceDesc: 'Compromiso formal de disponibilidad, trazabilidad documental y cumplimiento hasta el cierre del alcance acordado.',
+            haveIndex: '04. Portafolio',
+            haveTitle: 'Iniciativas',
+            haveText: 'Registro de 7 activos digitales entre proyectos presentados y prototipos funcionales: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp y EstruturaTB.',
+            viewPrototypesLink: 'Ver prototipos y proyectos ↗',
+            viewServicesLink: 'Ver servicios ↗',
+            ctaBandTitle: 'Coordinar una reunión',
+            ctaBandText: 'Solicite la revisión del perfil técnico o agende una videollamada para evaluar alcance, cronograma y disponibilidad.',
+            servicesEyebrow: 'Servicios',
+            servicesTitle: 'Capacidades y líneas operativas',
+            servicesLead: 'Ejecución estructurada bajo acuerdos definidos, seguimiento por videollamada y entregables medidos en fechas y porcentajes.',
+            serviceTraffic: 'Gestión de tráfico pago',
+            serviceAudiovisual: 'Producción audiovisual',
+            serviceDesign: 'Diseño gráfico',
+            serviceMusic: 'Producción musical',
+            serviceFullStack: 'Desarrollo Full Stack',
+            serviceBusiness: 'Fundamentos de negocio',
+            contactEyebrow: 'Contacto',
+            contactTitle: 'Canales oficiales',
+            contactIntro: 'Canales de comunicación organizados para consultas laborales, comerciales o de inversión.',
+            directContact: 'Datos de contacto',
+            mainInfo: 'Información corporativa',
+            phoneLabel: 'Teléfono',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Ubicación',
+            quickAction: 'Atención directa',
+            whatsappTitle: 'Reunión ejecutiva',
+            whatsappDesc: 'Canal habilitado para consultas formales o programación de videollamadas orientadas a revisar alcance, entregables y cronograma.',
+            whatsappMessage: 'Hola, Miguel. Revisé su perfil profesional y deseo coordinar una conversación.',
+            protoEyebrow: '01. Registro',
+            protoTitle: 'Prototipos de proyectos',
+            protoLead: 'Portafolio de iniciativas presentadas y prototipos recientes disponibles para evaluación técnica.',
+            protoPresentedTitle: 'Ya presentados',
+            protoAddedTitle: 'Adicionados',
+            protoNewLabel: 'Nuevo',
+            protoAdsversityTag: 'Publicidad y medios',
+            protoAdsversityDesc: 'Estrategia de comunicación, gestión de campañas y posicionamiento digital de marca.',
+            protoLiderazgoTag: 'Liderazgo y comunidad',
+            protoLiderazgoDesc: 'Iniciativa enfocada en liderazgo organizacional, formación comunitaria y contenido editorial.',
+            protoVizinhoTag: 'Noticias locales',
+            protoVizinhoDesc: 'Portal informativo regional orientado a cobertura ágil y distribución comunitaria.',
+            protoSegmonerTag: 'Información y tecnología',
+            protoSegmonerDesc: 'Plataforma web informativa con arquitectura clara y navegación estructurada.',
+            protoArtTag: 'Arte y catálogo digital',
+            protoArtDesc: 'Catálogo digital corporativo dedicado a curaduría artística y exhibición visual.',
+            protoGdappTag: 'Gestión inteligente',
+            protoGdappDesc: 'Solución digital orientada a la gestión operativa, control de procesos y organización.',
+            protoEstruturaTag: 'Infraestructura y web',
+            protoEstruturaDesc: 'Plataforma web enfocada en estructura corporativa, organización y presencia digital en Tubarão.',
+            themeToDark: 'Activar modo oscuro',
+            themeToLight: 'Activar modo claro',
+        },
         pt: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'Marca boa não pede licença. Ocupa espaço.', heroText: 'Estratégia, design e conteúdo para transformar presença digital em negócio.', start: 'Começar conversa', servicesLink: 'Ver o que faço', methodLabel: '02 / método', methodText: 'Clareza para posicionar. Forma para marcar. Sistema para crescer.', identityTitle: 'Identidade', identityText: 'Direção visual e verbal para a marca ser reconhecida.', contentTitle: 'Conteúdo', contentText: 'Peças que conversam com pessoas e movimentam canais.', presenceTitle: 'Presença', presenceText: 'Web, social e campanhas funcionando como um só sistema.', bannerLabel: '03 / formatos', bannerTitle: 'Banners que entram em movimento.', adHeadline: 'Sua marca em movimento.', adShort: 'Marca com presença.', adCta: 'Comece agora ↗'
+            navHome: 'Início',
+            navAbout: 'Sobre mim',
+            navServices: 'Iniciativas e Serviços',
+            navContact: 'Contato',
+            heroEyebrow: 'Perfil profissional',
+            mainTitleAccent: 'Desenvolvimento com método e rastreabilidade.',
+            mainText: 'Desenvolvimento de software e soluções web sob gestão direta, não automatizada em 100% por IA. Acompanhamento por videochamada, relatórios de avanço por porcentagem e datas comprometidas.',
+            ctaInstagram: 'Seguir no Instagram: @miguelbrice',
+            ctaWhatsapp: 'Consultar no WhatsApp +58',
+            cosmosLabel: 'Estrutura 3D Tetris',
+            cosmosHint: 'Arquitetura modular',
+            dockOrbit: 'Torre',
+            dockEquinox: 'Plano',
+            dockPause: 'Pausa',
+            whoIndex: '01. Perfil',
+            whoTitle: 'Quem sou',
+            whoText: 'Sou Miguel Briceño, @miguelbrice no Instagram. Desenvolvedor de software em formação técnica e gestor de iniciativas digitais em Tubarão, Santa Catarina. Minha linha principal é o desenvolvimento de sistemas, aplicações web e soluções digitais estruturadas. Disponível para posições profissionais, parcerias de capital semente e integração em equipes multidisciplinares.',
+            doIndex: '02. Prática técnica',
+            doTitle: 'O que faço',
+            doLead: 'Três frentes de desenvolvimento ativas em estágio inicial, executadas com disciplina e consistência:',
+            pillarSystemsTitle: 'Programação de Sistemas',
+            pillarSystemsDesc: 'Projeto lógico, arquitetura modular e fundamentos técnicos orientados à estabilidade operacional.',
+            pillarWebTitle: 'Programação de Aplicativos Web',
+            pillarWebDesc: 'Implementação de plataformas e interfaces web responsivas, estruturadas e prontas para validação funcional.',
+            pillarMobileTitle: 'Desenvolvimento de Aplicações Celulares',
+            pillarMobileDesc: 'Desenvolvimento aplicado de aplicativos móveis focados em usabilidade, desempenho e manutenção.',
+            trustIndex: '03. Governança',
+            trustTitle: 'Como trabalho',
+            trustHumanTitle: 'Supervisão direta e videochamadas',
+            trustHumanDesc: 'Cada entrega conta com gestão direta, não delegada a processos 100% IA. Sessões executivas periódicas por videochamada.',
+            trustMetricsTitle: 'Relatórios com métricas e cronograma',
+            trustMetricsDesc: 'O acompanhamento documenta a porcentagem concluída, os marcos pendentes e a data estimada de entrega.',
+            trustPresenceTitle: 'Continuidade e prestação de contas',
+            trustPresenceDesc: 'Compromisso formal de disponibilidade, rastreabilidade documental e cumprimento até o encerramento do escopo acordado.',
+            haveIndex: '04. Portfólio',
+            haveTitle: 'Iniciativas',
+            haveText: 'Registro de 7 ativos digitais entre projetos apresentados e protótipos funcionais: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp e EstruturaTB.',
+            viewPrototypesLink: 'Ver protótipos e projetos ↗',
+            viewServicesLink: 'Ver serviços ↗',
+            ctaBandTitle: 'Agendar uma reunião',
+            ctaBandText: 'Solicite a revisão do perfil técnico ou agende uma videochamada para avaliar escopo, cronograma e disponibilidade.',
+            servicesEyebrow: 'Serviços',
+            servicesTitle: 'Capacidades e linhas operacionais',
+            servicesLead: 'Execução estruturada sob acordos definidos, acompanhamento por videochamada e entregas medidas em datas e porcentagens.',
+            serviceTraffic: 'Gestão de tráfego pago',
+            serviceAudiovisual: 'Produção audiovisual',
+            serviceDesign: 'Design gráfico',
+            serviceMusic: 'Produção musical',
+            serviceFullStack: 'Desenvolvimento Full Stack',
+            serviceBusiness: 'Fundamentos de negócios',
+            contactEyebrow: 'Contato',
+            contactTitle: 'Canais oficiais',
+            contactIntro: 'Canais de comunicação organizados para consultas profissionais, comerciais ou de investimento.',
+            directContact: 'Dados de contato',
+            mainInfo: 'Informações corporativas',
+            phoneLabel: 'Telefone',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Localização',
+            quickAction: 'Atendimento direto',
+            whatsappTitle: 'Reunião executiva',
+            whatsappDesc: 'Canal habilitado para consultas formais ou agendamento de videochamadas para revisar escopo, entregas e cronograma.',
+            whatsappMessage: 'Olá, Miguel. Analisei seu perfil profissional e gostaria de agendar uma conversa.',
+            protoEyebrow: '01. Registro',
+            protoTitle: 'Protótipos de projetos',
+            protoLead: 'Portfólio de iniciativas apresentadas e protótipos recentes disponíveis para avaliação técnica.',
+            protoPresentedTitle: 'Já apresentados',
+            protoAddedTitle: 'Adicionados',
+            protoNewLabel: 'Novo',
+            protoAdsversityTag: 'Publicidade e mídia',
+            protoAdsversityDesc: 'Estratégia de comunicação, gestão de campanhas e posicionamento digital de marca.',
+            protoLiderazgoTag: 'Liderança e comunidade',
+            protoLiderazgoDesc: 'Iniciativa voltada à liderança organizacional, formação comunitária e conteúdo editorial.',
+            protoVizinhoTag: 'Notícias locais',
+            protoVizinhoDesc: 'Portal informativo regional orientado à cobertura ágil e distribuição comunitária.',
+            protoSegmonerTag: 'Informação e tecnologia',
+            protoSegmonerDesc: 'Plataforma web informativa com arquitetura clara e navegação estruturada.',
+            protoArtTag: 'Arte e catálogo digital',
+            protoArtDesc: 'Catálogo digital dedicado à curadoria artística e apresentação visual.',
+            protoGdappTag: 'Gestão inteligente',
+            protoGdappDesc: 'Solução digital orientada à gestão operacional, controle de processos e organização.',
+            protoEstruturaTag: 'Infraestrutura e web',
+            protoEstruturaDesc: 'Plataforma web voltada à estrutura corporativa, organização e presença digital em Tubarão.',
+            themeToDark: 'Ativar modo escuro',
+            themeToLight: 'Ativar modo claro',
         },
         en: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'A good brand does not ask permission. It takes space.', heroText: 'Strategy, design and content that turn digital presence into business.', start: 'Start a conversation', servicesLink: 'See what I do', methodLabel: '02 / method', methodText: 'Clarity to position. Form to mark. A system to grow.', identityTitle: 'Identity', identityText: 'Visual and verbal direction people can recognize.', contentTitle: 'Content', contentText: 'Creative pieces that speak to people and move channels.', presenceTitle: 'Presence', presenceText: 'Web, social and campaigns working as one system.', bannerLabel: '03 / formats', bannerTitle: 'Banners that move with your brand.', adHeadline: 'Put your brand in motion.', adShort: 'A brand with presence.', adCta: 'Start now ↗'
-        },
-        es: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'Una buena marca no pide permiso. Ocupa espacio.', heroText: 'Estrategia, diseño y contenido para convertir presencia digital en negocio.', start: 'Empezar conversación', servicesLink: 'Ver lo que hago', methodLabel: '02 / método', methodText: 'Claridad para posicionar. Forma para marcar. Sistema para crecer.', identityTitle: 'Identidad', identityText: 'Dirección visual y verbal para que tu marca sea reconocida.', contentTitle: 'Contenido', contentText: 'Piezas que conectan con personas y activan tus canales.', presenceTitle: 'Presencia', presenceText: 'Web, redes y campañas funcionando como un solo sistema.', bannerLabel: '03 / formatos', bannerTitle: 'Banners que ponen tu marca en movimiento.', adHeadline: 'Tu marca en movimiento.', adShort: 'Marca con presencia.', adCta: 'Empieza ahora ↗'
+            navHome: 'Home',
+            navAbout: 'About me',
+            navServices: 'Initiatives & Services',
+            navContact: 'Contact',
+            heroEyebrow: 'Professional profile',
+            mainTitleAccent: 'Structured development with traceability.',
+            mainText: 'Software development and web solutions under direct human management, not 100% AI automation. Video-call oversight, percentage-based progress reporting, and committed delivery dates.',
+            ctaInstagram: 'Follow on Instagram: @miguelbrice',
+            ctaWhatsapp: 'Message on WhatsApp +58',
+            cosmosLabel: '3D Tetris Structure',
+            cosmosHint: 'Modular architecture',
+            dockOrbit: 'Tower',
+            dockEquinox: 'Flat',
+            dockPause: 'Pause',
+            whoIndex: '01. Profile',
+            whoTitle: 'Who I am',
+            whoText: 'I am Miguel Briceño, @miguelbrice on Instagram. Software developer in technical training and digital initiatives manager based in Tubarão, Santa Catarina. My primary focus is systems development, web applications, and structured digital solutions. Open to employment roles, seed-capital partnerships, and multidisciplinary teams.',
+            doIndex: '02. Technical scope',
+            doTitle: 'What I do',
+            doLead: 'Three active early-stage development tracks executed with discipline and consistency:',
+            pillarSystemsTitle: 'Systems Programming',
+            pillarSystemsDesc: 'Logical design, modular architecture, and technical fundamentals oriented toward operational stability.',
+            pillarWebTitle: 'Web Application Programming',
+            pillarWebDesc: 'Implementation of responsive, well-structured web platforms and interfaces ready for functional validation.',
+            pillarMobileTitle: 'Mobile App Development',
+            pillarMobileDesc: 'Applied development of mobile applications focused on usability, performance, and maintainability.',
+            trustIndex: '03. Governance',
+            trustTitle: 'How I work',
+            trustHumanTitle: 'Direct oversight & video calls',
+            trustHumanDesc: 'Every deliverable is directly managed, never delegated solely to 100% AI workflows. Scheduled executive video reviews.',
+            trustMetricsTitle: 'Metrics & schedule reporting',
+            trustMetricsDesc: 'Progress tracking documents completion percentage, pending milestones, and the target delivery date.',
+            trustPresenceTitle: 'Continuity & accountability',
+            trustPresenceDesc: 'Formal commitment to availability, documentation, and full delivery through the agreed scope.',
+            haveIndex: '04. Portfolio',
+            haveTitle: 'Initiatives',
+            haveText: 'Registry of 7 digital assets across presented projects and functional prototypes: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp, and EstruturaTB.',
+            viewPrototypesLink: 'View prototypes & projects ↗',
+            viewServicesLink: 'View services ↗',
+            ctaBandTitle: 'Schedule a briefing',
+            ctaBandText: 'Request a technical profile review or schedule a video call to evaluate scope, timeline, and availability.',
+            servicesEyebrow: 'Services',
+            servicesTitle: 'Capabilities & operational lines',
+            servicesLead: 'Structured execution under defined agreements, video-call tracking, and deliverables measured by dates and percentages.',
+            serviceTraffic: 'Paid media management',
+            serviceAudiovisual: 'Audiovisual production',
+            serviceDesign: 'Graphic design',
+            serviceMusic: 'Music production',
+            serviceFullStack: 'Full Stack development',
+            serviceBusiness: 'Business fundamentals',
+            contactEyebrow: 'Contact',
+            contactTitle: 'Official channels',
+            contactIntro: 'Organized communication channels for employment, commercial, or investment inquiries.',
+            directContact: 'Contact details',
+            mainInfo: 'Corporate information',
+            phoneLabel: 'Phone',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Location',
+            quickAction: 'Direct liaison',
+            whatsappTitle: 'Executive briefing',
+            whatsappDesc: 'Available for formal inquiries or scheduling video calls to review scope, deliverables, and timeline.',
+            whatsappMessage: 'Hello, Miguel. I reviewed your professional profile and would like to schedule a conversation.',
+            protoEyebrow: '01. Registry',
+            protoTitle: 'Project prototypes',
+            protoLead: 'Portfolio of presented initiatives and recent prototypes available for technical evaluation.',
+            protoPresentedTitle: 'Already presented',
+            protoAddedTitle: 'Added',
+            protoNewLabel: 'New',
+            protoAdsversityTag: 'Advertising & media',
+            protoAdsversityDesc: 'Communication strategy, campaign management, and digital brand positioning.',
+            protoLiderazgoTag: 'Leadership & community',
+            protoLiderazgoDesc: 'Initiative focused on organizational leadership, community training, and editorial content.',
+            protoVizinhoTag: 'Local news',
+            protoVizinhoDesc: 'Regional news portal designed for timely coverage and community distribution.',
+            protoSegmonerTag: 'Information & technology',
+            protoSegmonerDesc: 'Informational web platform featuring clear architecture and structured navigation.',
+            protoArtTag: 'Art & digital catalog',
+            protoArtDesc: 'Digital catalog dedicated to artistic curation and visual presentation.',
+            protoGdappTag: 'Smart management',
+            protoGdappDesc: 'Digital solution oriented toward operational management, process control, and organization.',
+            protoEstruturaTag: 'Infrastructure & web',
+            protoEstruturaDesc: 'Web platform focused on corporate structure, organization, and digital presence in Tubarão.',
+            themeToDark: 'Switch to dark mode',
+            themeToLight: 'Switch to light mode',
         },
         zh: {
-            eyebrow: '电子品牌业务 / 01', heroTitle: '好品牌不需要许可，它自然占据空间。', heroText: '用策略、设计和内容，把数字形象转化为业务。', start: '开始沟通', servicesLink: '查看服务', methodLabel: '02 / 方法', methodText: '清晰定位。鲜明表达。持续成长。', identityTitle: '品牌识别', identityText: '让人记住你的视觉与语言方向。', contentTitle: '内容', contentText: '与受众对话并推动渠道的创意内容。', presenceTitle: '数字存在', presenceText: '网站、社交媒体和广告成为一个系统。', bannerLabel: '03 / 格式', bannerTitle: '让品牌动起来的横幅。', adHeadline: '让你的品牌动起来。', adShort: '有存在感的品牌。', adCta: '立即开始 ↗'
+            navHome: '首页',
+            navAbout: '关于我',
+            navServices: '项目与服务',
+            navContact: '联系',
+            heroEyebrow: '职业档案',
+            mainTitleAccent: '方法清晰，全程可追溯。',
+            mainText: '软件开发与网页解决方案均由本人直接管理，而非 100% 人工智能自动化。通过视频会议跟进，以完成百分比和约定日期汇报进度。',
+            ctaInstagram: '关注 Instagram: @miguelbrice',
+            ctaWhatsapp: '咨询 WhatsApp +58',
+            cosmosLabel: '3D 俄罗斯方块结构',
+            cosmosHint: '模块化架构',
+            dockOrbit: '高塔',
+            dockEquinox: '平面',
+            dockPause: '暂停',
+            whoIndex: '01. 简介',
+            whoTitle: '我是谁',
+            whoText: '我是 Miguel Briceño，Instagram 账号 @miguelbrice。现居巴西圣卡塔琳娜州图巴朗的技术培训阶段软件开发者与数字项目管理者。核心方向聚焦于系统开发、Web 应用与结构化数字解决方案。开放于全职岗位、种子资本合作及跨职能团队协作。',
+            doIndex: '02. 技术范围',
+            doTitle: '我做什么',
+            doLead: '三条处于早期阶段的活跃开发方向，持续以纪律与一致性推进：',
+            pillarSystemsTitle: '系统编程',
+            pillarSystemsDesc: '面向运行稳定性的逻辑设计、模块化架构与扎实技术基础。',
+            pillarWebTitle: '网页应用编程',
+            pillarWebDesc: '构建响应式、结构清晰且可直接进行功能验证的网页平台与界面。',
+            pillarMobileTitle: '移动应用开发',
+            pillarMobileDesc: '聚焦可用性、性能与可维护性的移动应用实践开发。',
+            trustIndex: '03. 治理模式',
+            trustTitle: '我如何工作',
+            trustHumanTitle: '直接监管与视频会议',
+            trustHumanDesc: '每项交付均由项目负责人直接把控，而非 100% AI 自动流程。定期召开视频评审会议。',
+            trustMetricsTitle: '指标汇报与进度排期',
+            trustMetricsDesc: '进度跟踪明确记录完成百分比、待办里程碑与预计交付日期。',
+            trustPresenceTitle: '连续性与责任承担',
+            trustPresenceDesc: '正式承诺沟通可用性、文档可追溯性，并持续履约至约定范围结项。',
+            haveIndex: '04. 资产清单',
+            haveTitle: '项目倡议',
+            haveText: '汇总 7 项数字资产，涵盖已发布项目与功能原型：Adsversity、LiderazgoEspiritual.ve、VizinhoNews、Segmoner、Art Dona Daysi、Gdapp 与 EstruturaTB。',
+            viewPrototypesLink: '查看原型与项目 ↗',
+            viewServicesLink: '查看服务 ↗',
+            ctaBandTitle: '预约商务沟通',
+            ctaBandText: '如需审阅技术档案或评估项目范围、排期与合作可用性，请预约视频会议。',
+            servicesEyebrow: '服务',
+            servicesTitle: '能力与业务线',
+            servicesLead: '在明确协议下结构化执行，配合视频会议跟进，并以日期和百分比衡量交付成果。',
+            serviceTraffic: '付费媒体投放管理',
+            serviceAudiovisual: '视听制作',
+            serviceDesign: '平面设计',
+            serviceMusic: '音乐制作',
+            serviceFullStack: '全栈开发',
+            serviceBusiness: '商业基础咨询',
+            contactEyebrow: '联系',
+            contactTitle: '官方渠道',
+            contactIntro: '面向求职、商业合作与投资咨询的规范化沟通渠道。',
+            directContact: '联系方式',
+            mainInfo: '机构信息',
+            phoneLabel: '电话',
+            linkedinLabel: '领英',
+            locationLabel: '位置',
+            quickAction: '直接联络',
+            whatsappTitle: '业务简报会谈',
+            whatsappDesc: '用于正式咨询或预约视频会议，以确认项目范围、交付标准与时间表。',
+            whatsappMessage: '您好，Miguel。我已审阅您的职业档案，希望安排一次沟通。',
+            protoEyebrow: '01. 注册清单',
+            protoTitle: '项目原型',
+            protoLead: '可供技术评估的已展示项目与近期功能原型组合。',
+            protoPresentedTitle: '已展示',
+            protoAddedTitle: '新增项目',
+            protoNewLabel: '新增',
+            protoAdsversityTag: '广告与媒体',
+            protoAdsversityDesc: '传播策略、广告活动管理与品牌数字化定位。',
+            protoLiderazgoTag: '领导力与社区',
+            protoLiderazgoDesc: '聚焦组织领导力、社区培训与编辑内容的项目。',
+            protoVizinhoTag: '本地新闻',
+            protoVizinhoDesc: '面向及时报道与社区分发的区域新闻门户。',
+            protoSegmonerTag: '信息与技术',
+            protoSegmonerDesc: '架构清晰、导航规范的资讯类网页平台。',
+            protoArtTag: '艺术与数字目录',
+            protoArtDesc: '专注于艺术策展与视觉呈现的数字目录平台。',
+            protoGdappTag: '智能管理',
+            protoGdappDesc: '面向运营管理、流程控制与组织优化的数字解决方案。',
+            protoEstruturaTag: '基础设施与网页',
+            protoEstruturaDesc: '聚焦图巴朗企业结构、组织管理与数字形象的网页平台。',
+            themeToDark: '切换至深色模式',
+            themeToLight: '切换至浅色模式',
         },
         ru: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'Хороший бренд не просит разрешения. Он занимает место.', heroText: 'Стратегия, дизайн и контент, превращающие цифровое присутствие в бизнес.', start: 'Начать разговор', servicesLink: 'Посмотреть услуги', methodLabel: '02 / метод', methodText: 'Ясность для позиции. Форма для узнаваемости. Система для роста.', identityTitle: 'Идентичность', identityText: 'Визуальное и вербальное направление, которое запоминают.', contentTitle: 'Контент', contentText: 'Материалы, которые говорят с людьми и развивают каналы.', presenceTitle: 'Присутствие', presenceText: 'Сайт, соцсети и кампании работают как единая система.', bannerLabel: '03 / форматы', bannerTitle: 'Баннеры, которые двигают бренд.', adHeadline: 'Ваш бренд в движении.', adShort: 'Бренд с присутствием.', adCta: 'Начать сейчас ↗'
+            navHome: 'Главная',
+            navAbout: 'Обо мне',
+            navServices: 'Инициативы и услуги',
+            navContact: 'Контакты',
+            heroEyebrow: 'Профессиональный профиль',
+            mainTitleAccent: 'Системная разработка и прослеживаемость.',
+            mainText: 'Разработка программного обеспечения и веб-решений под прямым управлением, без полной автоматизации через ИИ. Сопровождение по видеосвязи, отчётность в процентах выполнения и зафиксированные сроки.',
+            ctaInstagram: 'Instagram: @miguelbrice',
+            ctaWhatsapp: 'WhatsApp +58',
+            cosmosLabel: '3D-структура Тетрис',
+            cosmosHint: 'Модульная архитектура',
+            dockOrbit: 'Башня',
+            dockEquinox: 'Плоско',
+            dockPause: 'Пауза',
+            whoIndex: '01. Профиль',
+            whoTitle: 'Кто я',
+            whoText: 'Я Miguel Briceño, @miguelbrice в Instagram. Разработчик программного обеспечения в процессе технического обучения и руководитель цифровых инициатив из Тубарана, штат Санта-Катарина. Основной фокус — разработка систем, веб-приложений и структурированных цифровых решений. Открыт к найму, партнёрствам с посевным капиталом и работе в междисциплинарных командах.',
+            doIndex: '02. Технический контур',
+            doTitle: 'Что я делаю',
+            doLead: 'Три активных направления разработки на начальном этапе, реализуемых системно и дисциплинированно:',
+            pillarSystemsTitle: 'Программирование систем',
+            pillarSystemsDesc: 'Логическое проектирование, модульная архитектура и технические основы для стабильной работы.',
+            pillarWebTitle: 'Программирование веб-приложений',
+            pillarWebDesc: 'Создание адаптивных, структурированных веб-платформ и интерфейсов, готовых к функциональной проверке.',
+            pillarMobileTitle: 'Разработка мобильных приложений',
+            pillarMobileDesc: 'Прикладная разработка мобильных приложений с акцентом на удобство, производительность и сопровождение.',
+            trustIndex: '03. Управление',
+            trustTitle: 'Как я работаю',
+            trustHumanTitle: 'Прямой контроль и видеоконференции',
+            trustHumanDesc: 'Каждый результат контролируется напрямую, а не передаётся процессам 100 % ИИ. Регулярные рабочие видеосессии.',
+            trustMetricsTitle: 'Отчётность по метрикам и графику',
+            trustMetricsDesc: 'Отслеживание фиксирует процент выполнения, открытые этапы и плановую дату сдачи.',
+            trustPresenceTitle: 'Непрерывность и подотчётность',
+            trustPresenceDesc: 'Формальное обязательство по доступности, документированию и доведению согласованного объёма до завершения.',
+            haveIndex: '04. Портфолио',
+            haveTitle: 'Инициативы',
+            haveText: 'Реестр из 7 цифровых активов среди представленных проектов и рабочих прототипов: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp и EstruturaTB.',
+            viewPrototypesLink: 'Открыть прототипы и проекты ↗',
+            viewServicesLink: 'Смотреть услуги ↗',
+            ctaBandTitle: 'Назначить встречу',
+            ctaBandText: 'Запросите обзор технического профиля или согласуйте видеозвонок для оценки объёма, сроков и доступности.',
+            servicesEyebrow: 'Услуги',
+            servicesTitle: 'Компетенции и направления',
+            servicesLead: 'Структурированное выполнение по согласованным условиям, контроль по видеосвязи и оценка результатов по датам и процентам.',
+            serviceTraffic: 'Управление платным трафиком',
+            serviceAudiovisual: 'Аудиовизуальное производство',
+            serviceDesign: 'Графический дизайн',
+            serviceMusic: 'Музыкальное производство',
+            serviceFullStack: 'Разработка Full Stack',
+            serviceBusiness: 'Основы бизнеса',
+            contactEyebrow: 'Контакты',
+            contactTitle: 'Официальные каналы',
+            contactIntro: 'Структурированные каналы связи для вопросов найма, коммерческих предложений и инвестиций.',
+            directContact: 'Контактные данные',
+            mainInfo: 'Корпоративная информация',
+            phoneLabel: 'Телефон',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Местоположение',
+            quickAction: 'Прямая связь',
+            whatsappTitle: 'Рабочая встреча',
+            whatsappDesc: 'Канал для официальных запросов и назначения видеозвонков по объёму, результатам и срокам.',
+            whatsappMessage: 'Здравствуйте, Miguel. Я ознакомился с вашим профессиональным профилем и хотел бы согласовать разговор.',
+            protoEyebrow: '01. Реестр',
+            protoTitle: 'Прототипы проектов',
+            protoLead: 'Портфолио представленных инициатив и новых прототипов, доступных для технической оценки.',
+            protoPresentedTitle: 'Уже представленные',
+            protoAddedTitle: 'Добавленные',
+            protoNewLabel: 'Новое',
+            protoAdsversityTag: 'Реклама и медиа',
+            protoAdsversityDesc: 'Коммуникационная стратегия, управление кампаниями и цифровое позиционирование бренда.',
+            protoLiderazgoTag: 'Лидерство и сообщество',
+            protoLiderazgoDesc: 'Инициатива в области организационного лидерства, обучения и редакционного контента.',
+            protoVizinhoTag: 'Местные новости',
+            protoVizinhoDesc: 'Региональный информационный портал с оперативным освещением и локальной дистрибуцией.',
+            protoSegmonerTag: 'Информация и технологии',
+            protoSegmonerDesc: 'Информационная веб-платформа с понятной архитектурой и структурированной навигацией.',
+            protoArtTag: 'Искусство и каталог',
+            protoArtDesc: 'Цифровой каталог для художественного кураторства и визуальной презентации.',
+            protoGdappTag: 'Умное управление',
+            protoGdappDesc: 'Цифровое решение для операционного управления, контроля процессов и организации.',
+            protoEstruturaTag: 'Инфраструктура и веб',
+            protoEstruturaDesc: 'Веб-платформа для корпоративной структуры, организации и цифрового присутствия в Тубаране.',
+            themeToDark: 'Включить тёмную тему',
+            themeToLight: 'Включить светлую тему',
         },
         de: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'Eine gute Marke bittet nicht um Erlaubnis. Sie nimmt Raum ein.', heroText: 'Strategie, Design und Inhalte, die digitale Präsenz in Geschäft verwandeln.', start: 'Gespräch beginnen', servicesLink: 'Leistungen ansehen', methodLabel: '02 / Methode', methodText: 'Klar positionieren. Stark gestalten. Nachhaltig wachsen.', identityTitle: 'Identität', identityText: 'Visuelle und verbale Richtung, die im Gedächtnis bleibt.', contentTitle: 'Inhalt', contentText: 'Inhalte, die Menschen erreichen und Kanäle bewegen.', presenceTitle: 'Präsenz', presenceText: 'Web, Social und Kampagnen als ein gemeinsames System.', bannerLabel: '03 / Formate', bannerTitle: 'Banner, die deine Marke bewegen.', adHeadline: 'Deine Marke in Bewegung.', adShort: 'Eine Marke mit Präsenz.', adCta: 'Jetzt starten ↗'
+            navHome: 'Start',
+            navAbout: 'Über mich',
+            navServices: 'Initiativen & Leistungen',
+            navContact: 'Kontakt',
+            heroEyebrow: 'Berufsprofil',
+            mainTitleAccent: 'Strukturierte Entwicklung mit Nachvollziehbarkeit.',
+            mainText: 'Softwareentwicklung und Weblösungen unter direkter menschlicher Leitung, nicht zu 100 % KI-automatisiert. Abstimmung per Videokonferenz, Fortschrittsberichte in Prozent und verbindliche Liefertermine.',
+            ctaInstagram: 'Auf Instagram folgen: @miguelbrice',
+            ctaWhatsapp: 'Auf WhatsApp +58 anfragen',
+            cosmosLabel: '3D-Tetris-Struktur',
+            cosmosHint: 'Modulare Architektur',
+            dockOrbit: 'Turm',
+            dockEquinox: 'Flach',
+            dockPause: 'Pause',
+            whoIndex: '01. Profil',
+            whoTitle: 'Wer ich bin',
+            whoText: 'Ich bin Miguel Briceño, @miguelbrice auf Instagram. Softwareentwickler in technischer Ausbildung und Leiter digitaler Initiativen mit Sitz in Tubarão, Santa Catarina. Mein Schwerpunkt liegt auf Systementwicklung, Webanwendungen und strukturierten digitalen Lösungen. Offen für Festanstellungen, Seed-Kapital-Partnerschaften und interdisziplinäre Teams.',
+            doIndex: '02. Technischer Umfang',
+            doTitle: 'Was ich mache',
+            doLead: 'Drei aktive Entwicklungsbereiche in der Aufbauphase, konsequent und diszipliniert umgesetzt:',
+            pillarSystemsTitle: 'Systemprogrammierung',
+            pillarSystemsDesc: 'Logisches Design, modulare Architektur und technische Grundlagen für betriebliche Stabilität.',
+            pillarWebTitle: 'Webanwendungsprogrammierung',
+            pillarWebDesc: 'Umsetzung responsiver, strukturierter Webplattformen und Schnittstellen zur funktionalen Validierung.',
+            pillarMobileTitle: 'Entwicklung mobiler Apps',
+            pillarMobileDesc: 'Praxisorientierte Entwicklung mobiler Anwendungen mit Fokus auf Nutzbarkeit, Leistung und Wartbarkeit.',
+            trustIndex: '03. Steuerung',
+            trustTitle: 'Wie ich arbeite',
+            trustHumanTitle: 'Direkte Steuerung & Videokonferenzen',
+            trustHumanDesc: 'Jede Lieferung wird direkt verantwortet und nicht an reine 100-%-KI-Prozesse delegiert. Regelmäßige Video-Reviews.',
+            trustMetricsTitle: 'Kennzahlen & Terminberichte',
+            trustMetricsDesc: 'Das Tracking dokumentiert den Fertigstellungsgrad in Prozent, offene Meilensteine und den Zieltermin.',
+            trustPresenceTitle: 'Kontinuität & Rechenschaftspflicht',
+            trustPresenceDesc: 'Formale Zusage zu Erreichbarkeit, Dokumentation und vollständiger Erfüllung bis zum Projektabschluss.',
+            haveIndex: '04. Portfolio',
+            haveTitle: 'Initiativen',
+            haveText: 'Verzeichnis von 7 digitalen Assets aus präsentierten Projekten und funktionalen Prototypen: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp und EstruturaTB.',
+            viewPrototypesLink: 'Prototypen & Projekte öffnen ↗',
+            viewServicesLink: 'Leistungen ansehen ↗',
+            ctaBandTitle: 'Gespräch vereinbaren',
+            ctaBandText: 'Fordern Sie eine Durchsicht des technischen Profils an oder planen Sie einen Videoanruf zu Umfang, Zeitplan und Verfügbarkeit.',
+            servicesEyebrow: 'Leistungen',
+            servicesTitle: 'Kompetenzen & Geschäftsfelder',
+            servicesLead: 'Strukturierte Umsetzung auf Basis klarer Vereinbarungen, Video-Tracking und Ergebnismessung nach Terminen und Prozenten.',
+            serviceTraffic: 'Paid-Media-Management',
+            serviceAudiovisual: 'Audiovisuelle Produktion',
+            serviceDesign: 'Grafikdesign',
+            serviceMusic: 'Musikproduktion',
+            serviceFullStack: 'Full-Stack-Entwicklung',
+            serviceBusiness: 'Betriebswirtschaftliche Grundlagen',
+            contactEyebrow: 'Kontakt',
+            contactTitle: 'Offizielle Kanäle',
+            contactIntro: 'Strukturierte Kommunikationskanäle für Bewerbungs-, Geschäfts- oder Investitionsanfragen.',
+            directContact: 'Kontaktdaten',
+            mainInfo: 'Unternehmensinformationen',
+            phoneLabel: 'Telefon',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Standort',
+            quickAction: 'Direkter Kontakt',
+            whatsappTitle: 'Executive Briefing',
+            whatsappDesc: 'Kanal für formelle Anfragen oder die Terminierung von Videokonferenzen zu Umfang, Lieferungen und Zeitplan.',
+            whatsappMessage: 'Guten Tag Miguel. Ich habe Ihr Berufsprofil geprüft und möchte ein Gespräch vereinbaren.',
+            protoEyebrow: '01. Verzeichnis',
+            protoTitle: 'Projekt-Prototypen',
+            protoLead: 'Portfolio bereits vorgestellter Initiativen und aktueller Prototypen zur technischen Evaluation.',
+            protoPresentedTitle: 'Bereits präsentiert',
+            protoAddedTitle: 'Hinzugefügt',
+            protoNewLabel: 'Neu',
+            protoAdsversityTag: 'Werbung & Medien',
+            protoAdsversityDesc: 'Kommunikationsstrategie, Kampagnenmanagement und digitale Markenpositionierung.',
+            protoLiderazgoTag: 'Führung & Gemeinschaft',
+            protoLiderazgoDesc: 'Initiative für organisatorische Führung, Weiterbildung und redaktionelle Inhalte.',
+            protoVizinhoTag: 'Lokale Nachrichten',
+            protoVizinhoDesc: 'Regionales Nachrichtenportal für zeitnahe Berichterstattung und lokale Verbreitung.',
+            protoSegmonerTag: 'Information & Technik',
+            protoSegmonerDesc: 'Informationsplattform mit klarer Architektur und strukturierter Navigation.',
+            protoArtTag: 'Kunst & digitaler Katalog',
+            protoArtDesc: 'Digitaler Katalog für künstlerische Kuration und visuelle Präsentation.',
+            protoGdappTag: 'Intelligente Verwaltung',
+            protoGdappDesc: 'Digitale Lösung für operatives Management, Prozesskontrolle und Organisation.',
+            protoEstruturaTag: 'Infrastruktur & Web',
+            protoEstruturaDesc: 'Webplattform für Unternehmensstruktur, Organisation und digitale Präsenz in Tubarão.',
+            themeToDark: 'Dunkelmodus aktivieren',
+            themeToLight: 'Hellmodus aktivieren',
         },
         fr: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'Une bonne marque ne demande pas la permission. Elle prend sa place.', heroText: 'Stratégie, design et contenu pour transformer votre présence digitale en activité.', start: 'Commencer la conversation', servicesLink: 'Voir mes services', methodLabel: '02 / méthode', methodText: 'De la clarté pour se positionner. Une forme pour marquer. Un système pour grandir.', identityTitle: 'Identité', identityText: 'Une direction visuelle et verbale que l’on reconnaît.', contentTitle: 'Contenu', contentText: 'Des créations qui parlent aux personnes et activent vos canaux.', presenceTitle: 'Présence', presenceText: 'Le web, le social et les campagnes dans un seul système.', bannerLabel: '03 / formats', bannerTitle: 'Des bannières qui mettent votre marque en mouvement.', adHeadline: 'Votre marque en mouvement.', adShort: 'Une marque présente.', adCta: 'Commencer maintenant ↗'
+            navHome: 'Accueil',
+            navAbout: 'À propos',
+            navServices: 'Initiatives & Services',
+            navContact: 'Contact',
+            heroEyebrow: 'Profil professionnel',
+            mainTitleAccent: 'Développement structuré et traçabilité.',
+            mainText: 'Développement logiciel et solutions web sous gestion humaine directe, non automatisée à 100 % par IA. Suivi par visioconférence, rapports d’avancement en pourcentage et échéances engagées.',
+            ctaInstagram: 'Suivre sur Instagram : @miguelbrice',
+            ctaWhatsapp: 'Consulter sur WhatsApp +58',
+            cosmosLabel: 'Structure 3D Tetris',
+            cosmosHint: 'Architecture modulaire',
+            dockOrbit: 'Tour',
+            dockEquinox: 'Plat',
+            dockPause: 'Pause',
+            whoIndex: '01. Profil',
+            whoTitle: 'Qui je suis',
+            whoText: 'Je suis Miguel Briceño, @miguelbrice sur Instagram. Développeur logiciel en formation technique et gestionnaire d’initiatives numériques établi à Tubarão, Santa Catarina. Mon axe principal concerne le développement de systèmes, d’applications web et de solutions numériques structurées. Disponible pour des postes salariés, des partenariats en capital d’amorçage et des équipes pluridisciplinaires.',
+            doIndex: '02. Périmètre technique',
+            doTitle: 'Ce que je fais',
+            doLead: 'Trois lignes de développement actives en phase initiale, conduites avec discipline et régularité :',
+            pillarSystemsTitle: 'Programmation de Systèmes',
+            pillarSystemsDesc: 'Conception logique, architecture modulaire et bases techniques orientées vers la stabilité opérationnelle.',
+            pillarWebTitle: 'Programmation d’Applications Web',
+            pillarWebDesc: 'Mise en œuvre de plateformes et interfaces web responsives, structurées et prêtes pour validation fonctionnelle.',
+            pillarMobileTitle: 'Développement d’Applications Mobiles',
+            pillarMobileDesc: 'Développement appliqué d’applications mobiles axées sur l’ergonomie, la performance et la maintenance.',
+            trustIndex: '03. Gouvernance',
+            trustTitle: 'Comment je travaille',
+            trustHumanTitle: 'Supervision directe et visioconférences',
+            trustHumanDesc: 'Chaque livrable fait l’objet d’une gestion directe, sans délégation à des flux 100 % IA. Revues vidéo régulières.',
+            trustMetricsTitle: 'Rapports chiffrés et calendrier',
+            trustMetricsDesc: 'Le suivi documente le pourcentage réalisé, les jalons restants et la date cible de livraison.',
+            trustPresenceTitle: 'Continuité et redevabilité',
+            trustPresenceDesc: 'Engagement formel de disponibilité, de traçabilité documentaire et d’exécution jusqu’à clôture du périmètre.',
+            haveIndex: '04. Portefeuille',
+            haveTitle: 'Initiatives',
+            haveText: 'Registre de 7 actifs numériques regroupant projets présentés et prototypes fonctionnels : Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp et EstruturaTB.',
+            viewPrototypesLink: 'Voir prototypes et projets ↗',
+            viewServicesLink: 'Voir les services ↗',
+            ctaBandTitle: 'Planifier une réunion',
+            ctaBandText: 'Demandez une revue du profil technique ou planifiez une visioconférence pour évaluer périmètre, calendrier et disponibilité.',
+            servicesEyebrow: 'Services',
+            servicesTitle: 'Capacités et lignes opérationnelles',
+            servicesLead: 'Exécution structurée selon des accords définis, suivi en visioconférence et livrables mesurés en dates et pourcentages.',
+            serviceTraffic: 'Gestion de médias payants',
+            serviceAudiovisual: 'Production audiovisuelle',
+            serviceDesign: 'Design graphique',
+            serviceMusic: 'Production musicale',
+            serviceFullStack: 'Développement Full Stack',
+            serviceBusiness: 'Fondamentaux business',
+            contactEyebrow: 'Contact',
+            contactTitle: 'Canaux officiels',
+            contactIntro: 'Canaux de communication structurés pour les demandes professionnelles, commerciales ou d’investissement.',
+            directContact: 'Coordonnées',
+            mainInfo: 'Informations corporatives',
+            phoneLabel: 'Téléphone',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Localisation',
+            quickAction: 'Contact direct',
+            whatsappTitle: 'Réunion exécutive',
+            whatsappDesc: 'Canal dédié aux demandes formelles ou à la planification de visioconférences sur le périmètre, les livrables et les délais.',
+            whatsappMessage: 'Bonjour Miguel. J’ai consulté votre profil professionnel et souhaite convenir d’un entretien.',
+            protoEyebrow: '01. Registre',
+            protoTitle: 'Prototypes de projets',
+            protoLead: 'Portefeuille d’initiatives présentées et de prototypes récents disponibles pour évaluation technique.',
+            protoPresentedTitle: 'Déjà présentés',
+            protoAddedTitle: 'Ajoutés',
+            protoNewLabel: 'Nouveau',
+            protoAdsversityTag: 'Publicité et médias',
+            protoAdsversityDesc: 'Stratégie de communication, gestion de campagnes et positionnement numérique de marque.',
+            protoLiderazgoTag: 'Leadership et communauté',
+            protoLiderazgoDesc: 'Initiative dédiée au leadership organisationnel, à la formation et aux contenus éditoriaux.',
+            protoVizinhoTag: 'Actualités locales',
+            protoVizinhoDesc: 'Portail d’information régional conçu pour une couverture rapide et une diffusion de proximité.',
+            protoSegmonerTag: 'Information et technologie',
+            protoSegmonerDesc: 'Plateforme web informative dotée d’une architecture claire et d’une navigation structurée.',
+            protoArtTag: 'Art et catalogue numérique',
+            protoArtDesc: 'Catalogue numérique consacré à la curation artistique et à la présentation visuelle.',
+            protoGdappTag: 'Gestion intelligente',
+            protoGdappDesc: 'Solution numérique orientée gestion opérationnelle, contrôle des processus et organisation.',
+            protoEstruturaTag: 'Infrastructure et web',
+            protoEstruturaDesc: 'Plateforme web dédiée à la structure d’entreprise, à l’organisation et à la présence digitale à Tubarão.',
+            themeToDark: 'Activer le mode sombre',
+            themeToLight: 'Activer le mode clair',
         },
         it: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'Un buon brand non chiede permesso. Si prende il suo spazio.', heroText: 'Strategia, design e contenuti per trasformare la presenza digitale in business.', start: 'Inizia una conversazione', servicesLink: 'Scopri cosa faccio', methodLabel: '02 / metodo', methodText: 'Chiarezza per posizionare. Forma per distinguersi. Sistema per crescere.', identityTitle: 'Identità', identityText: 'Una direzione visiva e verbale riconoscibile.', contentTitle: 'Contenuti', contentText: 'Materiali che parlano alle persone e fanno crescere i canali.', presenceTitle: 'Presenza', presenceText: 'Web, social e campagne che lavorano come un unico sistema.', bannerLabel: '03 / formati', bannerTitle: 'Banner che mettono il brand in movimento.', adHeadline: 'Il tuo brand in movimento.', adShort: 'Un brand presente.', adCta: 'Inizia ora ↗'
+            navHome: 'Home',
+            navAbout: 'Chi sono',
+            navServices: 'Iniziative e Servizi',
+            navContact: 'Contatti',
+            heroEyebrow: 'Profilo professionale',
+            mainTitleAccent: 'Sviluppo strutturato e tracciabilità.',
+            mainText: 'Sviluppo software e soluzioni web sotto gestione diretta, non automatizzata al 100% da IA. Monitoraggio in videochiamata, reportistica per percentuale e date di consegna definite.',
+            ctaInstagram: 'Segui su Instagram: @miguelbrice',
+            ctaWhatsapp: 'Scrivi su WhatsApp +58',
+            cosmosLabel: 'Struttura 3D Tetris',
+            cosmosHint: 'Architettura modulare',
+            dockOrbit: 'Torre',
+            dockEquinox: 'Piano',
+            dockPause: 'Pausa',
+            whoIndex: '01. Profilo',
+            whoTitle: 'Chi sono',
+            whoText: 'Sono Miguel Briceño, @miguelbrice su Instagram. Sviluppatore software in formazione tecnica e gestore di iniziative digitali con sede a Tubarão, Santa Catarina. Il mio ambito principale è lo sviluppo di sistemi, applicazioni web e soluzioni digitali strutturate. Disponibile per posizioni lavorative, partnership seed e team multidisciplinari.',
+            doIndex: '02. Ambito tecnico',
+            doTitle: 'Cosa faccio',
+            doLead: 'Tre linee di sviluppo attive in fase iniziale, condotte con disciplina e continuità:',
+            pillarSystemsTitle: 'Programmazione di Sistemi',
+            pillarSystemsDesc: 'Progettazione logica, architettura modulare e basi tecniche orientate alla stabilità operativa.',
+            pillarWebTitle: 'Programmazione di Applicazioni Web',
+            pillarWebDesc: 'Realizzazione di piattaforme e interfacce web responsive, strutturate e pronte per validazione funzionale.',
+            pillarMobileTitle: 'Sviluppo di Applicazioni Mobili',
+            pillarMobileDesc: 'Sviluppo applicato di app mobili focalizzate su usabilità, prestazioni e manutenibilità.',
+            trustIndex: '03. Governance',
+            trustTitle: 'Come lavoro',
+            trustHumanTitle: 'Supervisione diretta e videochiamate',
+            trustHumanDesc: 'Ogni consegna è gestita direttamente e non delegata a processi 100% IA. Revisioni esecutive periodiche in videochiamata.',
+            trustMetricsTitle: 'Report con metriche e cronoprogramma',
+            trustMetricsDesc: 'Il monitoraggio documenta la percentuale completata, le tappe residue e la data stimata di rilascio.',
+            trustPresenceTitle: 'Continuità e responsabilità',
+            trustPresenceDesc: 'Impegno formale di reperibilità, tracciabilità documentale e completamento fino alla chiusura dello scopo concordato.',
+            haveIndex: '04. Portafoglio',
+            haveTitle: 'Iniziative',
+            haveText: 'Registro di 7 asset digitali tra progetti presentati e prototipi funzionali: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner, Art Dona Daysi, Gdapp ed EstruturaTB.',
+            viewPrototypesLink: 'Apri prototipi e progetti ↗',
+            viewServicesLink: 'Vedi servizi ↗',
+            ctaBandTitle: 'Pianificare un incontro',
+            ctaBandText: 'Richiedi la revisione del profilo tecnico o fissa una videochiamata per valutare ambito, tempi e disponibilità.',
+            servicesEyebrow: 'Servizi',
+            servicesTitle: 'Competenze e linee operative',
+            servicesLead: 'Esecuzione strutturata con accordi chiari, monitoraggio in videochiamata e consegne misurate in date e percentuali.',
+            serviceTraffic: 'Gestione traffico a pagamento',
+            serviceAudiovisual: 'Produzione audiovisiva',
+            serviceDesign: 'Design grafico',
+            serviceMusic: 'Produzione musicale',
+            serviceFullStack: 'Sviluppo Full Stack',
+            serviceBusiness: 'Fondamenti di business',
+            contactEyebrow: 'Contatti',
+            contactTitle: 'Canali ufficiali',
+            contactIntro: 'Canali di comunicazione organizzati per richieste lavorative, commerciali o di investimento.',
+            directContact: 'Dati di contatto',
+            mainInfo: 'Informazioni aziendali',
+            phoneLabel: 'Telefono',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'Posizione',
+            quickAction: 'Contatto diretto',
+            whatsappTitle: 'Riunione esecutiva',
+            whatsappDesc: 'Canale abilitato per richieste formali o programmazione di videochiamate su ambito, deliverable e tempi.',
+            whatsappMessage: 'Buongiorno Miguel. Ho esaminato il suo profilo professionale e vorrei fissare un colloquio.',
+            protoEyebrow: '01. Registro',
+            protoTitle: 'Prototipi di progetti',
+            protoLead: 'Portafoglio di iniziative presentate e prototipi recenti disponibili per valutazione tecnica.',
+            protoPresentedTitle: 'Già presentati',
+            protoAddedTitle: 'Aggiunti',
+            protoNewLabel: 'Nuovo',
+            protoAdsversityTag: 'Pubblicità e media',
+            protoAdsversityDesc: 'Strategia di comunicazione, gestione campagne e posizionamento digitale del brand.',
+            protoLiderazgoTag: 'Leadership e comunità',
+            protoLiderazgoDesc: 'Iniziativa dedicata a leadership organizzativa, formazione e contenuti editoriali.',
+            protoVizinhoTag: 'Notizie locali',
+            protoVizinhoDesc: 'Portale informativo regionale per copertura tempestiva e diffusione comunitaria.',
+            protoSegmonerTag: 'Informazione e tecnologia',
+            protoSegmonerDesc: 'Piattaforma web informativa con architettura chiara e navigazione strutturata.',
+            protoArtTag: 'Arte e catalogo digitale',
+            protoArtDesc: 'Catalogo digitale dedicato a curatela artistica e presentazione visiva.',
+            protoGdappTag: 'Gestione intelligente',
+            protoGdappDesc: 'Soluzione digitale orientata a gestione operativa, controllo dei processi e organizzazione.',
+            protoEstruturaTag: 'Infrastruttura e web',
+            protoEstruturaDesc: 'Piattaforma web focalizzata su struttura aziendale, organizzazione e presenza digitale a Tubarão.',
+            themeToDark: 'Attiva modalità scura',
+            themeToLight: 'Attiva modalità chiara',
         },
         ar: {
-            eyebrow: 'E-Branding Business / 01', heroTitle: 'العلامة الجيدة لا تطلب الإذن. إنها تشغل مساحة.', heroText: 'استراتيجية وتصميم ومحتوى يحوّل حضورك الرقمي إلى أعمال.', start: 'ابدأ محادثة', servicesLink: 'اكتشف خدماتي', methodLabel: '02 / المنهج', methodText: 'وضوح للتموضع. شكل للتميّز. نظام للنمو.', identityTitle: 'الهوية', identityText: 'توجيه بصري ولغوي يجعل علامتك معروفة.', contentTitle: 'المحتوى', contentText: 'مواد تتحدث إلى الناس وتحرك قنواتك.', presenceTitle: 'الحضور', presenceText: 'الموقع والشبكات والحملات تعمل كنظام واحد.', bannerLabel: '03 / الصيغ', bannerTitle: 'لافتات تحرك علامتك التجارية.', adHeadline: 'علامتك التجارية في حركة.', adShort: 'علامة لها حضور.', adCta: 'ابدأ الآن ↗'
+            navHome: 'الرئيسية',
+            navAbout: 'عني',
+            navServices: 'المبادرات والخدمات',
+            navContact: 'اتصل',
+            heroEyebrow: 'الملف المهني',
+            mainTitleAccent: 'تطوير منهجي مع قابلية التتبع.',
+            mainText: 'تطوير البرمجيات وحلول الويب بإدارة بشرية مباشرة غير مؤتمتة بالكامل بالذكاء الاصطناعي. متابعة عبر مكالمات الفيديو وتقارير إنجاز بالنسب المئوية وتواريخ تسليم ملتزم بها.',
+            ctaInstagram: 'تابع على إنستغرام: @miguelbrice',
+            ctaWhatsapp: 'تواصل عبر واتساب +58',
+            cosmosLabel: 'بنية تتريس ثلاثية الأبعاد',
+            cosmosHint: 'هندسة معيارية',
+            dockOrbit: 'برج',
+            dockEquinox: 'مسطح',
+            dockPause: 'إيقاف',
+            whoIndex: '01. النبذة',
+            whoTitle: 'من أنا',
+            whoText: 'أنا Miguel Briceño، وحسابي على إنستغرام @miguelbrice. مطور برمجيات في مسار التدريب التقني ومدير مبادرات رقمية مقيم في توباراو، سانتا كاتارينا. يتركز مساري الأساسي في تطوير الأنظمة وتطبيقات الويب والحلول الرقمية المنظمة. متاح للفرص الوظيفية وشراكات رأس المال الأولي والفرق متعددة التخصصات.',
+            doIndex: '02. النطاق التقني',
+            doTitle: 'ماذا أفعل',
+            doLead: 'ثلاثة مسارات تطوير نشطة في مرحلة التأسيس تُنفَّذ بانضباط واستمرارية:',
+            pillarSystemsTitle: 'برمجة الأنظمة',
+            pillarSystemsDesc: 'تصميم منطقي وبنية معيارية وأساس تقني موجه نحو الاستقرار التشغيلي.',
+            pillarWebTitle: 'برمجة تطبيقات الويب',
+            pillarWebDesc: 'بناء منصات وواجهات ويب متجاوبة ومنظمة وجاهزة للتحقق الوظيفي.',
+            pillarMobileTitle: 'تطوير تطبيقات الهاتف',
+            pillarMobileDesc: 'تطوير تطبيقي لبرامج الهاتف يركز على سهولة الاستخدام والأداء وسهولة الصيانة.',
+            trustIndex: '03. الحوكمة',
+            trustTitle: 'كيف أعمل',
+            trustHumanTitle: 'إشراف مباشر ومكالمات فيديو',
+            trustHumanDesc: 'كل تسليم يخضع لإدارة مباشرة دون تفويضه لعمليات ذكاء اصطناعي بنسبة 100٪، مع مراجعات تنفيذية دورية عبر الفيديو.',
+            trustMetricsTitle: 'تقارير بالمؤشرات والجدول الزمني',
+            trustMetricsDesc: 'يوثّق التتبع نسبة الإنجاز والمراحل المتبقية والتاريخ المتوقع للتسليم.',
+            trustPresenceTitle: 'الاستمرارية والمساءلة',
+            trustPresenceDesc: 'التزام رسمي بالتواصل وتوثيق العمل والوفاء الكامل حتى إغلاق النطاق المتفق عليه.',
+            haveIndex: '04. المحفظة',
+            haveTitle: 'المبادرات',
+            haveText: 'سجل يضم 7 أصول رقمية بين مشاريع معروضة ونماذج وظيفية: Adsversity و LiderazgoEspiritual.ve و VizinhoNews و Segmoner و Art Dona Daysi و Gdapp و EstruturaTB.',
+            viewPrototypesLink: 'عرض النماذج والمشاريع ↗',
+            viewServicesLink: 'عرض الخدمات ↗',
+            ctaBandTitle: 'تنسيق اجتماع عمل',
+            ctaBandText: 'اطلب مراجعة الملف التقني أو حدد موعد مكالمة فيديو لتقييم النطاق والجدول الزمني والتوفر.',
+            servicesEyebrow: 'الخدمات',
+            servicesTitle: 'القدرات وخطوط العمل',
+            servicesLead: 'تنفيذ منظم وفق اتفاقات واضحة، ومتابعة بمكالمات الفيديو، وتسليمات تُقاس بالتواريخ والنسب المئوية.',
+            serviceTraffic: 'إدارة الإعلانات المدفوعة',
+            serviceAudiovisual: 'الإنتاج السمعي البصري',
+            serviceDesign: 'التصميم الجرافيكي',
+            serviceMusic: 'الإنتاج الموسيقي',
+            serviceFullStack: 'التطوير الشامل Full Stack',
+            serviceBusiness: 'أساسيات الأعمال',
+            contactEyebrow: 'اتصل',
+            contactTitle: 'القنوات الرسمية',
+            contactIntro: 'قنوات تواصل منظمة للاستفسارات الوظيفية والتجارية والاستثمارية.',
+            directContact: 'بيانات التواصل',
+            mainInfo: 'معلومات مؤسسية',
+            phoneLabel: 'الهاتف',
+            linkedinLabel: 'LinkedIn',
+            locationLabel: 'الموقع',
+            quickAction: 'تواصل مباشر',
+            whatsappTitle: 'اجتماع تنفيذي',
+            whatsappDesc: 'قناة مخصصة للاستفسارات الرسمية أو جدولة مكالمات الفيديو لمراجعة النطاق والمخرجات والجدول الزمني.',
+            whatsappMessage: 'مرحباً Miguel. اطلعت على ملفك المهني وأود تنسيق محادثة.',
+            protoEyebrow: '01. السجل',
+            protoTitle: 'نماذج المشاريع',
+            protoLead: 'محفظة من المبادرات المعروضة والنماذج الحديثة المتاحة للتقييم التقني.',
+            protoPresentedTitle: 'معروضة سابقاً',
+            protoAddedTitle: 'مضافة حديثاً',
+            protoNewLabel: 'جديد',
+            protoAdsversityTag: 'الإعلانات والإعلام',
+            protoAdsversityDesc: 'استراتيجية التواصل وإدارة الحملات والتموضع الرقمي للعلامة التجارية.',
+            protoLiderazgoTag: 'القيادة والمجتمع',
+            protoLiderazgoDesc: 'مبادرة موجهة للقيادة التنظيمية والتدريب المجتمعي والمحتوى التحريري.',
+            protoVizinhoTag: 'الأخبار المحلية',
+            protoVizinhoDesc: 'بوابة إخبارية إقليمية مخصصة للتغطية السريعة والتوزيع المجتمعي.',
+            protoSegmonerTag: 'المعلومات والتقنية',
+            protoSegmonerDesc: 'منصة ويب معلوماتية ذات بنية واضحة وتنقل منظم.',
+            protoArtTag: 'الفن والدليل الرقمي',
+            protoArtDesc: 'دليل رقمي مخصص للتنسيق الفني والعرض البصري.',
+            protoGdappTag: 'الإدارة الذكية',
+            protoGdappDesc: 'حل رقمي موجه للإدارة التشغيلية وضبط العمليات والتنظيم.',
+            protoEstruturaTag: 'البنية التحتية والويب',
+            protoEstruturaDesc: 'منصة ويب تركز على البنية المؤسسية والتنظيم والحضور الرقمي في توباراو.',
+            themeToDark: 'تفعيل الوضع الداكن',
+            themeToLight: 'تفعيل الوضع الفاتح',
+        },
+    };
+
+    function updateThemeLabels(theme) {
+        const dict = dictionaries[currentLang] || dictionaries.es;
+        const label = theme === 'light' ? dict.themeToDark : dict.themeToLight;
+        themeToggleButtons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+            btn.setAttribute('title', label);
+            btn.setAttribute('aria-label', label);
+        });
+    }
+
+    function applyTheme(theme) {
+        const normalized = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = normalized;
+        if (themeMeta) {
+            themeMeta.setAttribute('content', normalized === 'light' ? '#f4f7fc' : '#070b14');
         }
-    };
+        updateThemeLabels(normalized);
+        try {
+            window.localStorage.setItem('site-theme', normalized);
+        } catch {
+            // ignore storage errors
+        }
+        window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: normalized } }));
+    }
 
-    const pageTranslations = {
-        pt: { navHome: 'Início', navMethod: 'Método', navServices: 'Serviços', navWork: 'Procuro emprego', navContact: 'Contato', servicesEyebrow: 'MIGUELBRICE / Serviços', servicesTitle: 'Aprenda o próximo passo.', frontendTitle: 'Introdução ao front-end', frontendDesc: 'Primeiro contato prático com interfaces e fundamentos da web.', backendTitle: 'Introdução ao back-end', backendDesc: 'Visão inicial sobre lógica, servidores e o que acontece por trás da interface.', cyberTitle: 'Introdução à cibersegurança', cyberDesc: 'Introdução aos fundamentos de segurança digital e proteção de sistemas.', bookTitle: 'Agende uma introdução', bookDesc: 'Escolha um tema e converse diretamente com MIGUELBRICE.', bookCta: 'Falar comigo ↗', contactEyebrow: 'Contato', contactTitle: 'Vamos falar', contactIntro: 'Se a ideia for conversar sobre vaga, trabalho ou parceria, estes são os canais diretos.', directContact: 'Contato direto', mainInfo: 'Informações principais', quickAction: 'Próximo passo', whatsappTitle: 'Mensagem ao WhatsApp', whatsappDesc: 'Conte em poucas palavras o que você precisa e eu retorno com o próximo passo.', whatsappButton: 'Iniciar conversa', whatsappMessage: 'Olá, Miguel! Vim pelo site e quero conversar.', workEyebrow: 'Procuro emprego', workTitle: 'Busco uma vaga para somar', workIntro: 'Meu foco é encontrar uma oportunidade onde eu possa contribuir com trabalho diário, programação e apoio criativo.' },
-        en: { navHome: 'Home', navMethod: 'Method', navServices: 'Services', navWork: 'Work with me', navContact: 'Contact', servicesEyebrow: 'MIGUELBRICE / Services', servicesTitle: 'Learn your next step.', frontendTitle: 'Introduction to front-end', frontendDesc: 'A practical first look at interfaces and web fundamentals.', backendTitle: 'Introduction to back-end', backendDesc: 'A first view of logic, servers and what happens behind the interface.', cyberTitle: 'Introduction to cybersecurity', cyberDesc: 'An introduction to digital security and system protection fundamentals.', bookTitle: 'Book an introduction', bookDesc: 'Choose a topic and speak directly with MIGUELBRICE.', bookCta: 'Talk to me ↗', contactEyebrow: 'Contact', contactTitle: 'Let’s talk', contactIntro: 'For opportunities, work or partnerships, these are the direct channels.', directContact: 'Direct contact', mainInfo: 'Main information', quickAction: 'Next step', whatsappTitle: 'Message on WhatsApp', whatsappDesc: 'Tell me briefly what you need and I will reply with the next step.', whatsappButton: 'Start conversation', whatsappMessage: 'Hello, Miguel! I found you through the website and would like to talk.', workEyebrow: 'Work with me', workTitle: 'Looking for a chance to contribute', workIntro: 'I am looking for an opportunity where I can contribute with daily work, programming and creative support.' },
-        es: { navHome: 'Inicio', navMethod: 'Método', navServices: 'Servicios', navWork: 'Trabaja conmigo', navContact: 'Contacto', servicesEyebrow: 'MIGUELBRICE / Servicios', servicesTitle: 'Aprende el siguiente paso.', frontendTitle: 'Introducción al front-end', frontendDesc: 'Primer contacto práctico con interfaces y fundamentos web.', backendTitle: 'Introducción al back-end', backendDesc: 'Una primera mirada a la lógica, los servidores y lo que ocurre detrás de la interfaz.', cyberTitle: 'Introducción a la ciberseguridad', cyberDesc: 'Introducción a la seguridad digital y la protección de sistemas.', bookTitle: 'Agenda una introducción', bookDesc: 'Elige un tema y habla directamente con MIGUELBRICE.', bookCta: 'Hablar conmigo ↗', contactEyebrow: 'Contacto', contactTitle: 'Hablemos', contactIntro: 'Para oportunidades, trabajos o alianzas, estos son los canales directos.', directContact: 'Contacto directo', mainInfo: 'Información principal', quickAction: 'Siguiente paso', whatsappTitle: 'Mensaje por WhatsApp', whatsappDesc: 'Cuéntame brevemente qué necesitas y te responderé con el siguiente paso.', whatsappButton: 'Iniciar conversación', whatsappMessage: 'Hola, Miguel. Llegué por el sitio y quiero conversar contigo.', workEyebrow: 'Trabaja conmigo', workTitle: 'Busco una oportunidad para aportar', workIntro: 'Busco una oportunidad donde pueda contribuir con trabajo diario, programación y apoyo creativo.' },
-        zh: { navHome: '首页', navServices: '服务', navWork: '与我合作', navContact: '联系', servicesEyebrow: 'MIGUELBRICE / 服务', servicesTitle: '学习下一步。', frontendTitle: '前端入门', frontendDesc: '了解界面和网页基础的实践入门。', backendTitle: '后端入门', backendDesc: '了解逻辑、服务器以及界面背后的运行方式。', cyberTitle: '网络安全入门', cyberDesc: '了解数字安全和系统保护的基础。', bookTitle: '预约入门课程', bookDesc: '选择主题，直接联系 MIGUELBRICE。', bookCta: '联系我 ↗', contactEyebrow: '联系', contactTitle: '聊聊吧', contactIntro: '关于机会、工作或合作，请使用以下直接渠道。', directContact: '直接联系', mainInfo: '主要信息', quickAction: '下一步', whatsappTitle: '发送 WhatsApp 消息', whatsappDesc: '简单告诉我你的需求，我会回复下一步。', whatsappButton: '开始对话', whatsappMessage: '你好，Miguel！我通过网站找到你，想和你聊聊。', workEyebrow: '与我合作', workTitle: '寻找可以贡献的机会', workIntro: '寻找能够贡献日常工作、编程和创意支持的机会。' },
-        ru: { navHome: 'Главная', navServices: 'Услуги', navWork: 'Работа со мной', navContact: 'Контакты', servicesEyebrow: 'MIGUELBRICE / Услуги', servicesTitle: 'Изучите следующий шаг.', frontendTitle: 'Введение во front-end', frontendDesc: 'Практическое знакомство с интерфейсами и основами веба.', backendTitle: 'Введение в back-end', backendDesc: 'Знакомство с логикой, серверами и работой за интерфейсом.', cyberTitle: 'Введение в кибербезопасность', cyberDesc: 'Основы цифровой безопасности и защиты систем.', bookTitle: 'Записаться на введение', bookDesc: 'Выберите тему и свяжитесь напрямую с MIGUELBRICE.', bookCta: 'Связаться ↗', contactEyebrow: 'Контакты', contactTitle: 'Давайте поговорим', contactIntro: 'Для предложений, работы или сотрудничества используйте эти каналы.', directContact: 'Прямой контакт', mainInfo: 'Основная информация', quickAction: 'Следующий шаг', whatsappTitle: 'Сообщение в WhatsApp', whatsappDesc: 'Кратко расскажите, что вам нужно, и я отвечу следующим шагом.', whatsappButton: 'Начать разговор', whatsappMessage: 'Здравствуйте, Miguel! Я нашёл вас через сайт и хочу поговорить.', workEyebrow: 'Работа со мной', workTitle: 'Ищу возможность быть полезным', workIntro: 'Ищу возможность помогать ежедневной работой, программированием и творческой поддержкой.' },
-        de: { navHome: 'Startseite', navServices: 'Leistungen', navWork: 'Zusammenarbeit', navContact: 'Kontakt', servicesEyebrow: 'MIGUELBRICE / Leistungen', servicesTitle: 'Lerne deinen nächsten Schritt.', frontendTitle: 'Einführung in Front-end', frontendDesc: 'Praktischer Einstieg in Interfaces und Web-Grundlagen.', backendTitle: 'Einführung in Back-end', backendDesc: 'Ein erster Blick auf Logik, Server und die Vorgänge hinter der Oberfläche.', cyberTitle: 'Einführung in Cybersecurity', cyberDesc: 'Grundlagen digitaler Sicherheit und Systemschutz.', bookTitle: 'Einführung buchen', bookDesc: 'Wähle ein Thema und sprich direkt mit MIGUELBRICE.', bookCta: 'Kontakt aufnehmen ↗', contactEyebrow: 'Kontakt', contactTitle: 'Lass uns sprechen', contactIntro: 'Für Chancen, Projekte oder Partnerschaften sind dies die direkten Kanäle.', directContact: 'Direkter Kontakt', mainInfo: 'Wichtige Informationen', quickAction: 'Nächster Schritt', whatsappTitle: 'Nachricht über WhatsApp', whatsappDesc: 'Beschreibe kurz dein Anliegen und ich antworte mit dem nächsten Schritt.', whatsappButton: 'Gespräch starten', whatsappMessage: 'Hallo Miguel! Ich habe dich über die Website gefunden und möchte sprechen.', workEyebrow: 'Zusammenarbeit', workTitle: 'Suche eine Chance, beizutragen', workIntro: 'Ich suche eine Gelegenheit für tägliche Arbeit, Programmierung und kreative Unterstützung.' },
-        fr: { navHome: 'Accueil', navServices: 'Services', navWork: 'Travailler avec moi', navContact: 'Contact', servicesEyebrow: 'MIGUELBRICE / Services', servicesTitle: 'Apprenez la prochaine étape.', frontendTitle: 'Introduction au front-end', frontendDesc: 'Premier contact pratique avec les interfaces et les bases du web.', backendTitle: 'Introduction au back-end', backendDesc: 'Première approche de la logique, des serveurs et de ce qui se passe derrière l’interface.', cyberTitle: 'Introduction à la cybersécurité', cyberDesc: 'Introduction aux bases de la sécurité numérique et de la protection des systèmes.', bookTitle: 'Réserver une introduction', bookDesc: 'Choisissez un sujet et échangez directement avec MIGUELBRICE.', bookCta: 'Me contacter ↗', contactEyebrow: 'Contact', contactTitle: 'Parlons-en', contactIntro: 'Pour une opportunité, un projet ou un partenariat, voici les canaux directs.', directContact: 'Contact direct', mainInfo: 'Informations principales', quickAction: 'Prochaine étape', whatsappTitle: 'Message sur WhatsApp', whatsappDesc: 'Décrivez brièvement votre besoin et je vous répondrai avec la prochaine étape.', whatsappButton: 'Commencer la conversation', whatsappMessage: 'Bonjour Miguel ! Je viens du site et j’aimerais échanger.', workEyebrow: 'Travailler avec moi', workTitle: 'Je cherche une occasion de contribuer', workIntro: 'Je cherche une opportunité pour contribuer au quotidien, en programmation et en soutien créatif.' },
-        it: { navHome: 'Home', navServices: 'Servizi', navWork: 'Collabora con me', navContact: 'Contatti', servicesEyebrow: 'MIGUELBRICE / Servizi', servicesTitle: 'Impara il prossimo passo.', frontendTitle: 'Introduzione al front-end', frontendDesc: 'Primo approccio pratico alle interfacce e alle basi del web.', backendTitle: 'Introduzione al back-end', backendDesc: 'Una prima visione di logica, server e ciò che accade dietro l’interfaccia.', cyberTitle: 'Introduzione alla cybersecurity', cyberDesc: 'Introduzione ai fondamenti della sicurezza digitale e della protezione dei sistemi.', bookTitle: 'Prenota un’introduzione', bookDesc: 'Scegli un argomento e parla direttamente con MIGUELBRICE.', bookCta: 'Parla con me ↗', contactEyebrow: 'Contatti', contactTitle: 'Parliamone', contactIntro: 'Per opportunità, lavori o collaborazioni, questi sono i canali diretti.', directContact: 'Contatto diretto', mainInfo: 'Informazioni principali', quickAction: 'Prossimo passo', whatsappTitle: 'Messaggio su WhatsApp', whatsappDesc: 'Raccontami brevemente cosa ti serve e ti risponderò con il prossimo passo.', whatsappButton: 'Inizia la conversazione', whatsappMessage: 'Ciao Miguel! Ti ho trovato sul sito e vorrei parlare con te.', workEyebrow: 'Collabora con me', workTitle: 'Cerco un’opportunità per contribuire', workIntro: 'Cerco un’opportunità per contribuire con lavoro quotidiano, programmazione e supporto creativo.' },
-        ar: { navHome: 'الرئيسية', navServices: 'الخدمات', navWork: 'اعمل معي', navContact: 'اتصل', servicesEyebrow: 'MIGUELBRICE / الخدمات', servicesTitle: 'تعلّم خطوتك التالية.', frontendTitle: 'مقدمة في الواجهة الأمامية', frontendDesc: 'تعرّف عملي على الواجهات وأساسيات الويب.', backendTitle: 'مقدمة في الواجهة الخلفية', backendDesc: 'نظرة أولى على المنطق والخوادم وما يحدث خلف الواجهة.', cyberTitle: 'مقدمة في الأمن السيبراني', cyberDesc: 'مقدمة إلى أساسيات الأمن الرقمي وحماية الأنظمة.', bookTitle: 'احجز جلسة مقدمة', bookDesc: 'اختر موضوعاً وتحدث مباشرة مع MIGUELBRICE.', bookCta: 'تحدث معي ↗', contactEyebrow: 'اتصل', contactTitle: 'لنتحدث', contactIntro: 'للفرص والعمل والشراكات، هذه هي قنوات التواصل المباشرة.', directContact: 'تواصل مباشر', mainInfo: 'المعلومات الرئيسية', quickAction: 'الخطوة التالية', whatsappTitle: 'رسالة عبر واتساب', whatsappDesc: 'أخبرني باختصار بما تحتاجه وسأرد عليك بالخطوة التالية.', whatsappButton: 'ابدأ المحادثة', whatsappMessage: 'مرحباً Miguel! وصلت إليك عبر الموقع وأرغب في التحدث معك.', workEyebrow: 'اعمل معي', workTitle: 'أبحث عن فرصة لأساهم', workIntro: 'أبحث عن فرصة أساهم فيها بالعمل اليومي والبرمجة والدعم الإبداعي.' }
-    };
+    const initialTheme = (() => {
+        try {
+            return window.localStorage.getItem('site-theme') || document.documentElement.dataset.theme || 'dark';
+        } catch {
+            return 'dark';
+        }
+    })();
 
-    const landingTranslations = {
-        pt: { mainTitle: 'Business & Full Stack.', mainText: 'Estratégia, tecnologia e conteúdo para transformar ideias em presença digital.', founderText: 'Founder de projetos que conectam liderança, publicidade, notícias e tecnologia.', founderTitle: 'Founder', adsTitle: 'Ads & mídia', projectsTitle: 'Projetos' },
-        en: { mainTitle: 'Business & Full Stack.', mainText: 'Strategy, technology and content that turn ideas into digital presence.', founderText: 'Founder of projects connecting leadership, advertising, news and technology.', founderTitle: 'Founder', adsTitle: 'Ads & media', projectsTitle: 'Projects' },
-        es: { mainTitle: 'Business & Full Stack.', mainText: 'Estrategia, tecnología y contenido para convertir ideas en presencia digital.', founderText: 'Founder de proyectos que conectan liderazgo, publicidad, noticias y tecnología.', founderTitle: 'Founder', adsTitle: 'Ads y medios', projectsTitle: 'Proyectos' },
-        zh: { mainTitle: '商业与全栈。', mainText: '用策略、技术和内容，将想法转化为数字影响力。', founderText: '创立连接领导力、广告、新闻与技术的项目。', founderTitle: '创始人', adsTitle: '广告与媒体', projectsTitle: '项目' },
-        ru: { mainTitle: 'Бизнес и Full Stack.', mainText: 'Стратегия, технологии и контент превращают идеи в цифровое присутствие.', founderText: 'Основатель проектов на стыке лидерства, рекламы, новостей и технологий.', founderTitle: 'Основатель', adsTitle: 'Реклама и медиа', projectsTitle: 'Проекты' },
-        de: { mainTitle: 'Business & Full Stack.', mainText: 'Strategie, Technologie und Inhalte machen aus Ideen digitale Präsenz.', founderText: 'Gründer von Projekten rund um Führung, Werbung, Nachrichten und Technologie.', founderTitle: 'Gründer', adsTitle: 'Werbung & Medien', projectsTitle: 'Projekte' },
-        fr: { mainTitle: 'Business & Full Stack.', mainText: 'Stratégie, technologie et contenu pour transformer les idées en présence digitale.', founderText: 'Fondateur de projets qui relient leadership, publicité, actualités et technologie.', founderTitle: 'Fondateur', adsTitle: 'Publicité & médias', projectsTitle: 'Projets' },
-        it: { mainTitle: 'Business & Full Stack.', mainText: 'Strategia, tecnologia e contenuti per trasformare le idee in presenza digitale.', founderText: 'Founder di progetti che uniscono leadership, pubblicità, notizie e tecnologia.', founderTitle: 'Founder', adsTitle: 'Ads e media', projectsTitle: 'Progetti' },
-        ar: { mainTitle: 'الأعمال والتطوير الشامل.', mainText: 'استراتيجية وتقنية ومحتوى لتحويل الأفكار إلى حضور رقمي.', founderText: 'مؤسس مشاريع تربط بين القيادة والإعلان والأخبار والتقنية.', founderTitle: 'المؤسس', adsTitle: 'الإعلانات والإعلام', projectsTitle: 'المشاريع' }
-    };
-
-    const contentTranslations = {
-        pt: { serviceTraffic: 'Tráfego pago', serviceAudiovisual: 'Produção audiovisual', serviceDesign: 'Design gráfico', serviceMusic: 'Produção musical', serviceFullStack: 'Full Stack', serviceBusiness: 'Introdução a negócios', summaryLabel: 'Resumo', summaryTitle: 'O que levo para a equipe', summaryText: 'Organização, disposição para aprender e cuidado com a execução. Prefiro trabalhar com comunicação direta e entregas consistentes.', skillProgramming: 'Programação', skillDaily: 'Diária', skillCreation: 'Criação', skillVisual: 'Comunicação visual', contextLabel: 'Contexto', contextTitle: 'Onde eu me encaixo', contextWeb: 'Projetos com web, apresentação e identidade', contextRoutine: 'Rotinas que exigem atenção e adaptação', contextTeams: 'Times que precisam de alguém versátil', contextText: 'Estou em Tubarão, Santa Catarina, e aberto para conversas sobre oportunidades alinhadas com esse perfil.', focusLabel: 'Foco', focusTitle: 'Meu objetivo', focusText: 'Entrar em uma rotina de trabalho que me permita crescer e contribuir com clareza e presença.', postureLabel: 'Postura', postureTitle: 'Como eu trabalho', postureText: 'Gosto de contexto simples, feedback direto e estrutura de tarefa bem organizada.', statusLabel: 'Status', statusTitle: 'Disponível', statusText: 'Aberto a novas oportunidades, inclusive quando o papel mistura criação, rotina e suporte técnico.', locationLabel: 'Localização', projectsLabel: 'Projetos', phoneLabel: 'Telefone', founderLabel: 'Founder', adsLabel: 'Ads', linkedinLabel: 'LinkedIn', messageLabel: 'Mensagem', messageTitle: 'Contato objetivo', messageText: 'Se fizer sentido para a vaga ou projeto, eu retorno com clareza e sem enrolação.', formatLabel: 'Formato', formatTitle: 'Direto ao ponto', formatText: 'Prefiro conversas práticas, com contexto suficiente para entender a necessidade e o próximo passo.', availabilityLabel: 'Disponibilidade', availabilityTitle: 'Aberto para ouvir', availabilityText: 'O site já está preparado para ser publicado no GitHub Pages sem depender de configuração extra de servidor.' },
-        en: { serviceTraffic: 'Paid traffic', serviceAudiovisual: 'Audiovisual production', serviceDesign: 'Graphic design', serviceMusic: 'Music production', serviceFullStack: 'Full Stack', serviceBusiness: 'Business introduction', summaryLabel: 'Summary', summaryTitle: 'What I bring to the team', summaryText: 'Organization, willingness to learn and care in execution. I prefer direct communication and consistent delivery.', skillProgramming: 'Programming', skillDaily: 'Daily work', skillCreation: 'Creative work', skillVisual: 'Visual communication', contextLabel: 'Context', contextTitle: 'Where I fit', contextWeb: 'Projects involving web, presentation and identity', contextRoutine: 'Routines that require attention and adaptability', contextTeams: 'Teams that need someone versatile', contextText: 'I am based in Tubarão, Santa Catarina, and open to conversations about opportunities aligned with this profile.', focusLabel: 'Focus', focusTitle: 'My goal', focusText: 'Join a work routine that lets me grow and contribute with clarity and presence.', postureLabel: 'Approach', postureTitle: 'How I work', postureText: 'I value simple context, direct feedback and well-organized tasks.', statusLabel: 'Status', statusTitle: 'Available', statusText: 'Open to new opportunities, including roles that combine creative work, routine and technical support.', locationLabel: 'Location', projectsLabel: 'Projects', messageLabel: 'Message', messageTitle: 'Clear contact', messageText: 'If the opportunity or project is a fit, I will reply clearly and directly.', formatLabel: 'Format', formatTitle: 'Straight to the point', formatText: 'I prefer practical conversations with enough context to understand the need and next step.', availabilityLabel: 'Availability', availabilityTitle: 'Open to talk', availabilityText: 'The site is ready for GitHub Pages without any extra server configuration.' },
-        es: { serviceTraffic: 'Tráfico pago', serviceAudiovisual: 'Producción audiovisual', serviceDesign: 'Diseño gráfico', serviceMusic: 'Producción musical', serviceFullStack: 'Full Stack', serviceBusiness: 'Introducción a negocios', summaryLabel: 'Resumen', summaryTitle: 'Lo que aporto al equipo', summaryText: 'Organización, disposición para aprender y cuidado en la ejecución. Prefiero la comunicación directa y las entregas consistentes.', skillProgramming: 'Programación', skillDaily: 'Trabajo diario', skillCreation: 'Creación', skillVisual: 'Comunicación visual', contextLabel: 'Contexto', contextTitle: 'Dónde encajo', contextWeb: 'Proyectos de web, presentación e identidad', contextRoutine: 'Rutinas que requieren atención y adaptación', contextTeams: 'Equipos que necesitan a alguien versátil', contextText: 'Estoy en Tubarão, Santa Catarina, y abierto a conversar sobre oportunidades alineadas con este perfil.', focusLabel: 'Enfoque', focusTitle: 'Mi objetivo', focusText: 'Entrar en una rutina de trabajo que me permita crecer y aportar con claridad y presencia.', postureLabel: 'Actitud', postureTitle: 'Cómo trabajo', postureText: 'Me gusta el contexto simple, el feedback directo y las tareas bien organizadas.', statusLabel: 'Estado', statusTitle: 'Disponible', statusText: 'Abierto a nuevas oportunidades, incluso cuando el rol combina creación, rutina y soporte técnico.', locationLabel: 'Ubicación', projectsLabel: 'Proyectos', messageLabel: 'Mensaje', messageTitle: 'Contacto claro', messageText: 'Si la oportunidad o el proyecto encaja, responderé con claridad y sin rodeos.', formatLabel: 'Formato', formatTitle: 'Directo al punto', formatText: 'Prefiero conversaciones prácticas, con contexto suficiente para entender la necesidad y el siguiente paso.', availabilityLabel: 'Disponibilidad', availabilityTitle: 'Abierto a conversar', availabilityText: 'El sitio ya está preparado para publicarse en GitHub Pages sin configuración adicional de servidor.' },
-        zh: { serviceTraffic: '付费流量', serviceAudiovisual: '视听制作', serviceDesign: '平面设计', serviceMusic: '音乐制作', serviceFullStack: '全栈开发', serviceBusiness: '商业入门指导', summaryLabel: '简介', summaryTitle: '我能为团队带来什么', summaryText: '注重组织、学习意愿和执行细节。我偏好直接沟通和稳定交付。', skillProgramming: '编程', skillDaily: '日常工作', skillCreation: '创意', skillVisual: '视觉沟通', contextLabel: '背景', contextTitle: '我的适合位置', contextWeb: '涉及网站、展示和品牌识别的项目', contextRoutine: '需要专注和适应力的工作流程', contextTeams: '需要多面手的团队', contextText: '我目前在圣卡塔琳娜州图巴朗，愿意交流与此背景匹配的机会。', focusLabel: '重点', focusTitle: '我的目标', focusText: '加入能让我成长并清晰发挥作用的工作流程。', postureLabel: '方式', postureTitle: '我的工作方式', postureText: '我重视清晰背景、直接反馈和组织良好的任务。', statusLabel: '状态', statusTitle: '可合作', statusText: '欢迎新的机会，包括结合创意、日常工作和技术支持的职位。', locationLabel: '位置', projectsLabel: '项目', messageLabel: '信息', messageTitle: '清晰沟通', messageText: '如果机会或项目合适，我会清晰直接地回复。', formatLabel: '方式', formatTitle: '直入主题', formatText: '我偏好有足够背景、能够明确需求和下一步的实际对话。', availabilityLabel: '可用性', availabilityTitle: '欢迎交流', availabilityText: '网站已准备好发布到 GitHub Pages，无需额外服务器配置。' },
-        ru: { serviceTraffic: 'Таргетированная реклама', serviceAudiovisual: 'Аудиовизуальное производство', serviceDesign: 'Графический дизайн', serviceMusic: 'Музыкальное производство', serviceFullStack: 'Full Stack', serviceBusiness: 'Введение в бизнес', summaryLabel: 'Кратко', summaryTitle: 'Что я привношу в команду', summaryText: 'Организованность, готовность учиться и внимательность к исполнению. Предпочитаю прямое общение и стабильный результат.', skillProgramming: 'Программирование', skillDaily: 'Ежедневная работа', skillCreation: 'Творчество', skillVisual: 'Визуальная коммуникация', contextLabel: 'Контекст', contextTitle: 'Где я подхожу', contextWeb: 'Проекты с вебом, презентациями и айдентикой', contextRoutine: 'Задачи, требующие внимания и адаптации', contextTeams: 'Команды, которым нужен универсальный специалист', contextText: 'Я нахожусь в Тубаране, штат Санта-Катарина, и открыт к разговорам о подходящих возможностях.', focusLabel: 'Фокус', focusTitle: 'Моя цель', focusText: 'Войти в рабочий ритм, где я смогу расти и приносить пользу.', postureLabel: 'Подход', postureTitle: 'Как я работаю', postureText: 'Ценю понятный контекст, прямую обратную связь и хорошо организованные задачи.', statusLabel: 'Статус', statusTitle: 'Доступен', statusText: 'Открыт к новым возможностям, в том числе совмещающим творчество, рутину и техническую поддержку.', locationLabel: 'Местоположение', projectsLabel: 'Проекты', messageLabel: 'Сообщение', messageTitle: 'Чёткий контакт', messageText: 'Если предложение или проект подходит, я отвечу ясно и без лишних слов.', formatLabel: 'Формат', formatTitle: 'По существу', formatText: 'Предпочитаю практичные разговоры с контекстом для понимания задачи и следующего шага.', availabilityLabel: 'Доступность', availabilityTitle: 'Открыт к разговору', availabilityText: 'Сайт готов к публикации на GitHub Pages без дополнительной настройки сервера.' },
-        de: { serviceTraffic: 'Bezahlter Traffic', serviceAudiovisual: 'Audiovisuelle Produktion', serviceDesign: 'Grafikdesign', serviceMusic: 'Musikproduktion', serviceFullStack: 'Full Stack', serviceBusiness: 'Einführung in Business', summaryLabel: 'Kurzprofil', summaryTitle: 'Was ich ins Team einbringe', summaryText: 'Organisation, Lernbereitschaft und Sorgfalt in der Umsetzung. Ich bevorzuge direkte Kommunikation und zuverlässige Ergebnisse.', skillProgramming: 'Programmierung', skillDaily: 'Tägliche Arbeit', skillCreation: 'Kreative Arbeit', skillVisual: 'Visuelle Kommunikation', contextLabel: 'Kontext', contextTitle: 'Wo ich passe', contextWeb: 'Projekte mit Web, Präsentation und Identität', contextRoutine: 'Abläufe, die Aufmerksamkeit und Anpassung erfordern', contextTeams: 'Teams, die eine vielseitige Person brauchen', contextText: 'Ich bin in Tubarão, Santa Catarina, und offen für Gespräche über passende Möglichkeiten.', focusLabel: 'Fokus', focusTitle: 'Mein Ziel', focusText: 'In einen Arbeitsalltag zu kommen, in dem ich wachsen und klar beitragen kann.', postureLabel: 'Haltung', postureTitle: 'Wie ich arbeite', postureText: 'Ich mag klaren Kontext, direktes Feedback und gut organisierte Aufgaben.', statusLabel: 'Status', statusTitle: 'Verfügbar', statusText: 'Offen für neue Möglichkeiten, auch wenn sie Kreativität, Routine und technische Unterstützung verbinden.', locationLabel: 'Standort', projectsLabel: 'Projekte', messageLabel: 'Nachricht', messageTitle: 'Klarer Kontakt', messageText: 'Wenn die Gelegenheit oder das Projekt passt, antworte ich klar und direkt.', formatLabel: 'Format', formatTitle: 'Auf den Punkt', formatText: 'Ich bevorzuge praktische Gespräche mit genug Kontext für Bedarf und nächsten Schritt.', availabilityLabel: 'Verfügbarkeit', availabilityTitle: 'Offen für Gespräche', availabilityText: 'Die Website ist ohne zusätzliche Serverkonfiguration für GitHub Pages bereit.' },
-        fr: { serviceTraffic: 'Trafic payant', serviceAudiovisual: 'Production audiovisuelle', serviceDesign: 'Design graphique', serviceMusic: 'Production musicale', serviceFullStack: 'Full Stack', serviceBusiness: 'Introduction au business', summaryLabel: 'Résumé', summaryTitle: 'Ce que j’apporte à l’équipe', summaryText: 'Organisation, envie d’apprendre et soin dans l’exécution. Je privilégie la communication directe et les livraisons régulières.', skillProgramming: 'Programmation', skillDaily: 'Travail quotidien', skillCreation: 'Création', skillVisual: 'Communication visuelle', contextLabel: 'Contexte', contextTitle: 'Où je peux contribuer', contextWeb: 'Projets liés au web, à la présentation et à l’identité', contextRoutine: 'Routines qui demandent attention et adaptation', contextTeams: 'Équipes qui ont besoin d’une personne polyvalente', contextText: 'Je suis à Tubarão, Santa Catarina, et ouvert aux échanges sur des opportunités cohérentes avec ce profil.', focusLabel: 'Focus', focusTitle: 'Mon objectif', focusText: 'Rejoindre un rythme de travail qui me permette de progresser et de contribuer clairement.', postureLabel: 'Approche', postureTitle: 'Ma façon de travailler', postureText: 'J’apprécie un contexte simple, des retours directs et des tâches bien structurées.', statusLabel: 'Statut', statusTitle: 'Disponible', statusText: 'Ouvert aux nouvelles opportunités, y compris celles qui mêlent création, routine et support technique.', locationLabel: 'Lieu', projectsLabel: 'Projets', messageLabel: 'Message', messageTitle: 'Contact clair', messageText: 'Si l’opportunité ou le projet correspond, je répondrai clairement et directement.', formatLabel: 'Format', formatTitle: 'Aller à l’essentiel', formatText: 'Je préfère les échanges pratiques avec assez de contexte pour comprendre le besoin et la prochaine étape.', availabilityLabel: 'Disponibilité', availabilityTitle: 'Ouvert à l’échange', availabilityText: 'Le site est prêt pour GitHub Pages sans configuration serveur supplémentaire.' },
-        it: { serviceTraffic: 'Traffico a pagamento', serviceAudiovisual: 'Produzione audiovisiva', serviceDesign: 'Graphic design', serviceMusic: 'Produzione musicale', serviceFullStack: 'Full Stack', serviceBusiness: 'Introduzione al business', summaryLabel: 'Profilo', summaryTitle: 'Cosa porto nel team', summaryText: 'Organizzazione, voglia di imparare e cura nell’esecuzione. Preferisco comunicazione diretta e consegne costanti.', skillProgramming: 'Programmazione', skillDaily: 'Lavoro quotidiano', skillCreation: 'Creatività', skillVisual: 'Comunicazione visiva', contextLabel: 'Contesto', contextTitle: 'Dove posso contribuire', contextWeb: 'Progetti web, di presentazione e identità', contextRoutine: 'Attività che richiedono attenzione e adattamento', contextTeams: 'Team che hanno bisogno di una persona versatile', contextText: 'Sono a Tubarão, Santa Catarina, e aperto a parlare di opportunità in linea con questo profilo.', focusLabel: 'Focus', focusTitle: 'Il mio obiettivo', focusText: 'Entrare in una routine di lavoro che mi permetta di crescere e contribuire con chiarezza.', postureLabel: 'Approccio', postureTitle: 'Come lavoro', postureText: 'Apprezzo contesti semplici, feedback diretto e attività ben organizzate.', statusLabel: 'Stato', statusTitle: 'Disponibile', statusText: 'Aperto a nuove opportunità, anche quando uniscono creatività, routine e supporto tecnico.', locationLabel: 'Posizione', projectsLabel: 'Progetti', messageLabel: 'Messaggio', messageTitle: 'Contatto chiaro', messageText: 'Se l’opportunità o il progetto è adatto, risponderò in modo chiaro e diretto.', formatLabel: 'Formato', formatTitle: 'Dritto al punto', formatText: 'Preferisco conversazioni pratiche, con il contesto necessario per capire esigenza e prossimo passo.', availabilityLabel: 'Disponibilità', availabilityTitle: 'Aperto al dialogo', availabilityText: 'Il sito è pronto per GitHub Pages senza configurazioni server aggiuntive.' },
-        ar: { serviceTraffic: 'إعلانات مدفوعة', serviceAudiovisual: 'إنتاج سمعي بصري', serviceDesign: 'تصميم جرافيكي', serviceMusic: 'إنتاج موسيقي', serviceFullStack: 'تطوير شامل', serviceBusiness: 'مقدمة في الأعمال', summaryLabel: 'نبذة', summaryTitle: 'ما أقدمه للفريق', summaryText: 'التنظيم والاستعداد للتعلم والاهتمام بالتنفيذ. أفضل التواصل المباشر والإنجاز المستمر.', skillProgramming: 'البرمجة', skillDaily: 'العمل اليومي', skillCreation: 'الإبداع', skillVisual: 'التواصل البصري', contextLabel: 'السياق', contextTitle: 'أين أستطيع المساهمة', contextWeb: 'مشاريع الويب والعروض والهوية', contextRoutine: 'مهام تتطلب الانتباه والقدرة على التكيف', contextTeams: 'فرق تحتاج إلى شخص متعدد المهارات', contextText: 'أقيم في توباراو، سانتا كاتارينا، ومنفتح للحديث عن فرص مناسبة لهذا الملف.', focusLabel: 'التركيز', focusTitle: 'هدفي', focusText: 'الانضمام إلى روتين عمل يتيح لي النمو والمساهمة بوضوح وحضور.', postureLabel: 'الأسلوب', postureTitle: 'كيف أعمل', postureText: 'أحب السياق الواضح والملاحظات المباشرة والمهام المنظمة جيداً.', statusLabel: 'الحالة', statusTitle: 'متاح', statusText: 'منفتح على فرص جديدة، بما فيها الأدوار التي تجمع الإبداع والروتين والدعم التقني.', locationLabel: 'الموقع', projectsLabel: 'المشاريع', messageLabel: 'رسالة', messageTitle: 'تواصل واضح', messageText: 'إذا كانت الفرصة أو المشروع مناسباً، سأرد بوضوح ومباشرة.', formatLabel: 'الصيغة', formatTitle: 'مباشر وواضح', formatText: 'أفضل المحادثات العملية التي توفر سياقاً كافياً لفهم الحاجة والخطوة التالية.', availabilityLabel: 'التوفر', availabilityTitle: 'منفتح للتحدث', availabilityText: 'الموقع جاهز للنشر على GitHub Pages دون إعداد خادم إضافي.' }
-    };
-
-    const contactLabelTranslations = {
-        pt: { phoneLabel: 'Telefone', founderLabel: 'Founder', adsLabel: 'Ads', linkedinLabel: 'LinkedIn' },
-        en: { phoneLabel: 'Phone', founderLabel: 'Founder', adsLabel: 'Ads', linkedinLabel: 'LinkedIn' },
-        es: { phoneLabel: 'Teléfono', founderLabel: 'Fundador', adsLabel: 'Ads', linkedinLabel: 'LinkedIn' },
-        zh: { phoneLabel: '电话', founderLabel: '创始人', adsLabel: '广告', linkedinLabel: '领英' },
-        ru: { phoneLabel: 'Телефон', founderLabel: 'Основатель', adsLabel: 'Реклама', linkedinLabel: 'LinkedIn' },
-        de: { phoneLabel: 'Telefon', founderLabel: 'Gründer', adsLabel: 'Werbung', linkedinLabel: 'LinkedIn' },
-        fr: { phoneLabel: 'Téléphone', founderLabel: 'Fondateur', adsLabel: 'Publicité', linkedinLabel: 'LinkedIn' },
-        it: { phoneLabel: 'Telefono', founderLabel: 'Founder', adsLabel: 'Pubblicità', linkedinLabel: 'LinkedIn' },
-        ar: { phoneLabel: 'الهاتف', founderLabel: 'المؤسس', adsLabel: 'الإعلانات', linkedinLabel: 'LinkedIn' }
-    };
+    themeToggleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+            applyTheme(next);
+        });
+    });
 
     function applyLanguage(language) {
-        const dictionary = { ...(translations[language] || translations.pt), ...(pageTranslations[language] || pageTranslations.pt), ...(landingTranslations[language] || landingTranslations.pt), ...(contentTranslations[language] || contentTranslations.pt), ...(contactLabelTranslations[language] || contactLabelTranslations.pt) };
-        dictionary.navMethod = { pt: 'Método', en: 'Method', es: 'Método', zh: '方法', ru: 'Метод', de: 'Methode', fr: 'Méthode', it: 'Metodo', ar: 'المنهج' }[language] || 'Método';
+        const lang = dictionaries[language] ? language : 'es';
+        currentLang = lang;
+        const merged = { ...dictionaries.es, ...dictionaries[lang] };
+
         translationNodes.forEach((node) => {
-            const text = dictionary[node.dataset.i18n];
-            if (text) {
-                node.textContent = text;
+            const key = node.dataset.i18n;
+            if (key && merged[key]) {
+                node.textContent = merged[key];
             }
         });
-        document.documentElement.lang = language === 'ar' ? 'ar-LB' : language;
-        document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-        const pageTitles = { inicio: 'Business & Full Stack', servicos: dictionary.servicesTitle, contato: dictionary.contactTitle, emprego: dictionary.workTitle };
+
+        document.documentElement.lang = lang === 'ar' ? 'ar-LB' : lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
+        const pageTitles = {
+            inicio: merged.navHome,
+            servicos: merged.navServices,
+            contato: merged.navContact,
+        };
         const currentPage = document.body?.dataset.page;
         if (currentPage && pageTitles[currentPage]) {
-            document.title = `MIGUELBRICE | ${pageTitles[currentPage]}`;
+            document.title = `miguelbrice | ${pageTitles[currentPage]}`;
         }
+
         document.querySelectorAll('[data-whatsapp-link]').forEach((link) => {
-            link.href = `https://wa.me/5548984330906?text=${encodeURIComponent(dictionary.whatsappMessage || pageTranslations.pt.whatsappMessage)}`;
+            link.href = `https://wa.me/5548984330906?text=${encodeURIComponent(merged.whatsappMessage)}`;
         });
+
         if (languageSelect) {
-            languageSelect.value = language;
+            languageSelect.value = lang;
         }
-        window.localStorage.setItem('site-language', language);
+        updateThemeLabels(document.documentElement.dataset.theme || 'dark');
+        try {
+            window.localStorage.setItem('site-language', lang);
+        } catch {
+            // ignore storage errors
+        }
     }
 
-    const savedLanguage = window.localStorage.getItem('site-language') || 'pt';
+    const savedLanguage = (() => {
+        try {
+            return window.localStorage.getItem('site-language') || 'es';
+        } catch {
+            return 'es';
+        }
+    })();
+    applyTheme(initialTheme);
     applyLanguage(savedLanguage);
     languageSelect?.addEventListener('change', (event) => applyLanguage(event.target.value));
-
-    const toastTimeout = 2400;
-    const avatar = document.querySelector('[data-pixel-avatar]');
-    const cells = [];
-
-    const avatarPattern = [
-        '....HHHH....',
-        '...HHHHHH...',
-        '..HHOOOOHH..',
-        '.HHOSSSSOHH.',
-        '.HOSSEESSOH.',
-        '.HOSSSSSSOH.',
-        '.HOSSMMSSOH.',
-        '.HOSSSSSSOH.',
-        '..HOSSSSOH..',
-        '...HTTTTH...',
-        '...HTTTTH...',
-        '....H..H....'
-    ];
-
-    const toneMap = {
-        '.': 'tone-empty',
-        H: 'tone-hair',
-        O: 'tone-outline',
-        S: 'tone-skin',
-        T: 'tone-shirt',
-        E: 'tone-eye',
-        M: 'tone-mouth'
-    };
-
-    function showToast(message, variant = 'success') {
-        const toast = document.createElement('div');
-        toast.className = `toast toast--${variant}`;
-        toast.textContent = message;
-        document.body.appendChild(toast);
-        requestAnimationFrame(() => toast.classList.add('toast--visible'));
-
-        window.setTimeout(() => {
-            toast.classList.remove('toast--visible');
-            window.setTimeout(() => toast.remove(), 220);
-        }, toastTimeout);
-    }
-
-    function renderPixelAvatar(container) {
-        if (!container) {
-            return;
-        }
-
-        const normalized = avatarPattern.map((row) => row.padEnd(avatarPattern[0].length, '.'));
-        container.style.gridTemplateColumns = `repeat(${normalized[0].length}, 1fr)`;
-        container.innerHTML = '';
-
-        normalized.forEach((row, rowIndex) => {
-            row.split('').forEach((tone, columnIndex) => {
-                const cell = document.createElement('span');
-                cell.className = `pixel-cell ${toneMap[tone] || toneMap['.']}`;
-                cell.style.animationDelay = `${(rowIndex + columnIndex) * 22}ms`;
-                cell.dataset.tone = tone;
-                container.appendChild(cell);
-                cells.push(cell);
-            });
-        });
-    }
-
-    function triggerBlink() {
-        if (!avatar) {
-            return;
-        }
-
-        avatar.dataset.blink = 'true';
-        cells.forEach((cell) => {
-            if (cell.dataset.tone === 'E') {
-                cell.classList.add('pixel-cell--blink');
-            }
-        });
-
-        window.setTimeout(() => {
-            avatar.dataset.blink = 'false';
-            cells.forEach((cell) => cell.classList.remove('pixel-cell--blink'));
-        }, 160);
-    }
-
-    renderPixelAvatar(avatar);
-
-    if (avatar) {
-        window.setInterval(triggerBlink, 3200);
-    }
-
-    document.documentElement.style.scrollBehavior = 'smooth';
-    console.log('%cmiguelbrice | Open to work', 'font-size: 16px; font-weight: 700; color: #8ef3c5;');
-    console.log('%cTubarão, Santa Catarina', 'font-size: 12px; color: #aac1d6;');
 })();

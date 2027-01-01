@@ -1,47 +1,43 @@
-# MIGUELBRICE | Landing para GitHub Pages
+# MIGUELBRICE | Business & Full Stack
 
-Landing page estática multilingüe, lista para publicar en GitHub Pages sin backend ni build step.
+Site estático multilingüe com temática 3D astronômica, tecnológica e inteligência equitativa e qualitativa, com alternância entre modo escuro e modo claro.
 
-## Conteúdo
+## Redirecionamento automático de `miguelbrice.github.io`
 
-- `index.html`: landing principal y presentación de la marca
-- `services.html`: sesiones de introducción en front-end, back-end y cybersecurity
-- `work.html`: página de oportunidades profesionales
-- `contact.html`: canales directos, perfiles y proyectos
-- `assets/css/main.css`: sistema visual, layout y responsive
-- `assets/css/components.css`: componentes complementarios
-- `assets/js/router.js`: transición animada entre páginas
-- `assets/js/app.js`: traducciones, selector de idioma y contacto
-- `assets/images/hero-laptop.jpeg`: imagen principal del hero
+O GitHub Pages serve `https://miguelbrice.github.io` a partir do repositório separado `miguelbrice/miguelbrice.github.io`, enquanto este projeto está em `miguelbrice/e-dealer`.
 
-## Publicação no GitHub Pages
+Para que acessar **`https://miguelbrice.github.io`** sempre redirecione automaticamente para **`https://miguelbrice.github.io/e-dealer/index.html`**, crie um arquivo `index.html` na raiz do repositório `miguelbrice/miguelbrice.github.io` com:
 
-1. Envie os arquivos para o repositório.
-2. Abra as configurações do repositório no GitHub.
-3. Em Pages, escolha a branch `main` e a pasta raiz.
-4. Salve e aguarde a publicação.
-
-## Observações
-
-- El selector permite portugués, inglés, español, chino, ruso, alemán, francés, italiano y árabe libanés.
-- La navegación tiene animación de salida y entrada entre páginas.
-- El idioma seleccionado se conserva con `localStorage`.
-
-## Estrutura
-
-```text
-/
-├── assets/
-│   ├── css/
-│   │   ├── components.css
-│   │   └── main.css
-│   ├── images/
-│   │   └── hero-laptop.jpeg
-│   └── js/
-│       ├── app.js
-│       └── router.js
-├── contact.html
-├── index.html
-├── services.html
-└── work.html
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>MIGUELBRICE</title>
+    <meta http-equiv="refresh" content="0; url=https://miguelbrice.github.io/e-dealer/index.html">
+    <link rel="canonical" href="https://miguelbrice.github.io/e-dealer/index.html">
+    <script>
+        window.location.replace("https://miguelbrice.github.io/e-dealer/index.html");
+    </script>
+</head>
+<body>
+    <p>Redirecionando para <a href="https://miguelbrice.github.io/e-dealer/index.html">MIGUELBRICE</a>…</p>
+</body>
+</html>
 ```
+
+Neste repositório (`e-dealer`), o arquivo `404.html` redireciona automaticamente qualquer rota inexistente para `index.html`, e o servidor Express (`server.js`) redireciona `/e-dealer`, `/e-dealer/` e `/e-dealer/index.html` para `/`.
+
+## Protótipos de projetos (`contact.html#prototipos`)
+
+- **Já apresentados**: Adsversity, LiderazgoEspiritual.ve, VizinhoNews, Segmoner
+- **Adicionados**: Art Dona Daysi (`https://artdonadaysi.vercel.app/`), Gdapp - Smart Management (`https://info-gdapp.vercel.app/`), EstruturaTB (`https://estruturatb.vercel.app/`)
+
+## Executar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Acesse `http://localhost:3000`.

@@ -1,52 +1,92 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f1ede5">
-    <meta name="description" content="Contato de MIGUELBRICE Business & Full Stack.">
-    <title>MIGUELBRICE | Contato</title>
+    <meta name="theme-color" content="#070b14">
+    <meta name="description" content="Canales oficiales de contacto y registro de prototipos de proyectos de miguelbrice.">
+    <title>miguelbrice | Contacto</title>
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/main.css?v=20260904">
-    <link rel="stylesheet" href="assets/css/components.css?v=20260904">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css?v=20270102">
+    <link rel="stylesheet" href="assets/css/components.css?v=20270102">
+    <script>
+        (function () {
+            try {
+                var t = localStorage.getItem('site-theme') || 'dark';
+                document.documentElement.dataset.theme = t === 'light' ? 'light' : 'dark';
+            } catch (e) {}
+        })();
+    </script>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "/vendor/three/three.module.js",
+                "three/addons/": "/vendor/three-addons/"
+            }
+        }
+    </script>
 </head>
-<body data-page="contato" data-title="MIGUELBRICE | Contato">
+<body data-page="contato" data-title="miguelbrice | Contacto">
     <div class="page-transition" aria-hidden="true"></div>
-    <div class="scene scene--aurora" aria-hidden="true"></div>
-    <div class="scene scene--grid" aria-hidden="true"></div>
-    <div class="scene scene--noise" aria-hidden="true"></div>
+    <div class="scene--aurora" aria-hidden="true"></div>
+    <canvas id="cosmos-bg" aria-hidden="true"></canvas>
+    <div class="scene--grid" aria-hidden="true"></div>
 
     <main class="page-shell">
         <header class="site-header">
             <a class="brand" href="index.html" data-nav-link>
-                <span class="brand-mark">MB</span>
-                <span class="brand-copy">
-                    <strong>miguelbrice</strong>
-                    <span>Business &amp; Full Stack</span>
-                </span>
+                <span class="brand-mark" aria-hidden="true">MB</span>
+                <span class="brand-title">miguelbrice</span>
             </a>
 
-            <nav class="site-nav" aria-label="Navegação principal">
-                <a href="index.html" data-nav-link data-i18n="navHome">Início</a>
-                <a href="services.html" data-nav-link data-i18n="navServices">Serviços</a>
-                <a href="contact.html" data-nav-link data-i18n="navContact">Contato</a>
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a href="index.html" data-nav-link data-i18n="navHome">Inicio</a>
+                <a href="index.html#quien-soy" data-nav-link data-i18n="navAbout">Sobre mí</a>
+                <a href="services.html" data-nav-link data-i18n="navServices">Iniciativas y Servicios</a>
+                <a href="contact.html" data-nav-link data-i18n="navContact">Contacto</a>
             </nav>
-            <label class="language-picker"><span class="sr-only">Idioma</span><select data-language aria-label="Selecionar idioma"><option value="pt">PT</option><option value="en">EN</option><option value="es">ES</option><option value="zh">中文</option><option value="ru">RU</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option><option value="ar">عربي</option></select></label>
+
+            <div class="header-controls">
+                <label class="language-picker">
+                    <span class="sr-only">Idioma</span>
+                    <select data-language aria-label="Seleccionar idioma">
+                        <option value="es">ES</option>
+                        <option value="pt">PT</option>
+                        <option value="en">EN</option>
+                        <option value="zh">中文</option>
+                        <option value="ru">RU</option>
+                        <option value="de">DE</option>
+                        <option value="fr">FR</option>
+                        <option value="it">IT</option>
+                        <option value="ar">عربي</option>
+                    </select>
+                </label>
+
+                <button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar tema claro y oscuro" title="Alternar tema">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                    </svg>
+                </button>
+            </div>
         </header>
 
         <section class="section-heading">
-            <span class="eyebrow" data-i18n="contactEyebrow">Contato</span>
-            <h1 class="section-title" data-i18n="contactTitle">Vamos falar</h1>
-            <p data-i18n="contactIntro">Se a ideia for conversar sobre vaga, trabalho ou parceria, estes são os canais diretos.</p>
+            <span class="eyebrow" data-i18n="contactEyebrow">Contacto</span>
+            <h1 class="section-title" data-i18n="contactTitle">Canales oficiales</h1>
+            <p class="section-lead" data-i18n="contactIntro">Canales de comunicación organizados para consultas laborales, comerciales o de inversión.</p>
         </section>
 
         <section class="contact-grid">
-            <article class="contact-card contact-card--highlight glass-panel">
-                <span class="contact-label" data-i18n="directContact">Contato direto</span>
-                <h2 data-i18n="mainInfo">Informações principais</h2>
+            <article class="contact-card">
+                <span class="contact-label" data-i18n="directContact">Datos de contacto</span>
+                <h2 data-i18n="mainInfo">Información corporativa</h2>
 
                 <ul class="contact-list">
                     <li>
@@ -54,72 +94,150 @@
                         <a href="mailto:miguelbrice@gmail.com">miguelbrice@gmail.com</a>
                     </li>
                     <li>
-                        <span data-i18n="phoneLabel">Telefone</span>
+                        <span data-i18n="phoneLabel">Teléfono</span>
                         <a href="tel:+5548984330906">+55 48 98433-0906</a>
-                    </li>
-                    <li>
-                        <span>Instagram</span>
-                        <a href="https://instagram.com/miguelbrice" target="_blank" rel="noreferrer">@miguelbrice</a>
-                    </li>
-                    <li>
-                        <span data-i18n="founderLabel">Founder</span>
-                        <a href="https://instagram.com/liderazgoespiritual.ve" target="_blank" rel="noreferrer">@liderazgoespiritual.ve</a>
-                    </li>
-                    <li>
-                        <span data-i18n="adsLabel">Ads</span>
-                        <a href="https://instagram.com/adsversity" target="_blank" rel="noreferrer">@adsversity</a>
                     </li>
                     <li>
                         <span data-i18n="linkedinLabel">LinkedIn</span>
                         <a href="https://linkedin.com/in/miguelbrice" target="_blank" rel="noreferrer">@miguelbrice</a>
                     </li>
                     <li>
-                        <span data-i18n="locationLabel">Localização</span>
+                        <span data-i18n="locationLabel">Ubicación</span>
                         <strong>Tubarão, Santa Catarina</strong>
-                    </li>
-                    <li>
-                        <span data-i18n="projectsLabel">Projetos</span>
-                        <span><a href="https://vizinhonewstb.web.app" target="_blank" rel="noreferrer">Vizinho News</a> · <a href="https://segmoner.github.io/info/index.html" target="_blank" rel="noreferrer">Segmoner</a></span>
                     </li>
                 </ul>
             </article>
 
-            <article class="contact-card glass-panel">
-                <span class="contact-label" data-i18n="quickAction">Ação rápida</span>
-                <h2 data-i18n="whatsappTitle">Mensagem ao WhatsApp</h2>
-                <p data-i18n="whatsappDesc">Conte em poucas palavras o que você precisa e eu retorno com o próximo passo.</p>
-                <a class="copy-button" href="https://wa.me/5548984330906?text=Ol%C3%A1%2C%20Miguel%21%20Vim%20pelo%20site%20e%20quero%20conversar." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="whatsappButton">Iniciar conversa</a>
-
-                <div class="contact-pills">
-                    <a class="contact-pill" href="mailto:miguelbrice@gmail.com">Email</a>
-                    <a class="contact-pill" href="https://instagram.com/miguelbrice" target="_blank" rel="noreferrer">Instagram</a>
-                    <a class="contact-pill" href="https://linkedin.com/in/miguelbrice" target="_blank" rel="noreferrer">LinkedIn</a>
+            <article class="contact-card">
+                <span class="contact-label" data-i18n="quickAction">Atención directa</span>
+                <h2 data-i18n="whatsappTitle">Reunión ejecutiva</h2>
+                <p data-i18n="whatsappDesc">Canal habilitado para consultas formales o programación de videollamadas orientadas a revisar alcance, entregables y cronograma.</p>
+                <div class="dossier-actions">
+                    <a class="button button--primary" href="https://www.instagram.com/miguelbrice/" target="_blank" rel="noreferrer" data-i18n="ctaInstagram">Seguir en Instagram: @miguelbrice</a>
+                    <a class="button button--secondary" href="https://wa.me/5548984330906?text=Hola%2C%20Miguel.%20Revis%C3%A9%20su%20perfil%20profesional%20y%20deseo%20coordinar%20una%20conversaci%C3%B3n." target="_blank" rel="noreferrer" data-whatsapp-link data-i18n="ctaWhatsapp">Consultar al WhatsApp +58</a>
                 </div>
             </article>
         </section>
 
-        <section class="info-grid" style="margin-top: 20px;">
-            <article class="info-card glass-panel">
-                <span class="card-kicker" data-i18n="messageLabel">Mensagem</span>
-                <h2 data-i18n="messageTitle">Contato objetivo</h2>
-                <p data-i18n="messageText">Se fizer sentido para a vaga ou projeto, eu retorno com clareza e sem enrolação.</p>
-            </article>
+        <section class="prototypes-section" id="prototipos">
+            <div class="dossier-head">
+                <span class="section-number" data-i18n="protoEyebrow">01. Registro</span>
+                <h2 data-i18n="protoTitle">Prototipos de proyectos</h2>
+                <p class="dossier-prose" data-i18n="protoLead">Portafolio de iniciativas presentadas y prototipos recientes disponibles para evaluación técnica.</p>
+            </div>
 
-            <article class="info-card glass-panel">
-                <span class="card-kicker" data-i18n="formatLabel">Formato</span>
-                <h2 data-i18n="formatTitle">Direto ao ponto</h2>
-                <p data-i18n="formatText">Prefiro conversas práticas, com contexto suficiente para entender a necessidade e o próximo passo.</p>
-            </article>
+            <div class="prototype-group">
+                <div class="prototype-group-header">
+                    <h3 class="prototype-group-title" data-i18n="protoPresentedTitle">Ya presentados</h3>
+                    <span class="prototype-group-count">04</span>
+                </div>
+                <div class="prototype-grid">
+                    <a class="prototype-card prototype-card--cyan" href="https://instagram.com/adsversity" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">01</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoAdsversityTag">Publicidad y medios</span>
+                        </div>
+                        <h4>Adsversity</h4>
+                        <p data-i18n="protoAdsversityDesc">Estrategia de comunicación, gestión de campañas y posicionamiento digital de marca.</p>
+                        <span class="prototype-link">instagram.com/adsversity ↗</span>
+                    </a>
 
-            <article class="info-card glass-panel">
-                <span class="card-kicker" data-i18n="availabilityLabel">Disponibilidade</span>
-                <h2 data-i18n="availabilityTitle">Aberto para ouvir</h2>
-                <p data-i18n="availabilityText">O site já está preparado para ser publicado no GitHub Pages sem depender de configuração extra de servidor.</p>
-            </article>
+                    <a class="prototype-card prototype-card--indigo" href="https://instagram.com/liderazgoespiritual.ve" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">02</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoLiderazgoTag">Liderazgo y comunidad</span>
+                        </div>
+                        <h4>LiderazgoEspiritual.ve</h4>
+                        <p data-i18n="protoLiderazgoDesc">Iniciativa enfocada en liderazgo organizacional, formación comunitaria y contenido editorial.</p>
+                        <span class="prototype-link">instagram.com/liderazgoespiritual.ve ↗</span>
+                    </a>
+
+                    <a class="prototype-card prototype-card--violet" href="https://vizinhonewstb.web.app" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">03</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoVizinhoTag">Noticias locales</span>
+                        </div>
+                        <h4>VizinhoNews</h4>
+                        <p data-i18n="protoVizinhoDesc">Portal informativo regional orientado a cobertura ágil y distribución comunitaria.</p>
+                        <span class="prototype-link">vizinhonewstb.web.app ↗</span>
+                    </a>
+
+                    <a class="prototype-card prototype-card--amber" href="https://segmoner.github.io/info/index.html" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">04</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoSegmonerTag">Información y tecnología</span>
+                        </div>
+                        <h4>Segmoner</h4>
+                        <p data-i18n="protoSegmonerDesc">Plataforma web informativa con arquitectura clara y navegación estructurada.</p>
+                        <span class="prototype-link">segmoner.github.io/info ↗</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="prototype-group">
+                <div class="prototype-group-header">
+                    <h3 class="prototype-group-title" data-i18n="protoAddedTitle">Adicionados</h3>
+                    <span class="prototype-group-count">03</span>
+                </div>
+                <div class="prototype-grid">
+                    <a class="prototype-card prototype-card--added prototype-card--teal" href="https://artdonadaysi.vercel.app/" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">05</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoArtTag">Arte y catálogo digital</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoNewLabel">Nuevo</span>
+                        </div>
+                        <h4>Art Dona Daysi</h4>
+                        <p data-i18n="protoArtDesc">Catálogo digital corporativo dedicado a curaduría artística y exhibición visual.</p>
+                        <span class="prototype-link">https://artdonadaysi.vercel.app/ ↗</span>
+                    </a>
+
+                    <a class="prototype-card prototype-card--added prototype-card--emerald" href="https://info-gdapp.vercel.app/" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">06</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoGdappTag">Gestión inteligente</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoNewLabel">Nuevo</span>
+                        </div>
+                        <h4>Gdapp - Smart Management</h4>
+                        <p data-i18n="protoGdappDesc">Solución digital orientada a la gestión operativa, control de procesos y organización.</p>
+                        <span class="prototype-link">https://info-gdapp.vercel.app/ ↗</span>
+                    </a>
+
+                    <a class="prototype-card prototype-card--added prototype-card--coral" href="https://estruturatb.vercel.app/" target="_blank" rel="noreferrer">
+                        <div class="prototype-meta">
+                            <span class="idx">07</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoEstruturaTag">Infraestructura y web</span>
+                            <span aria-hidden="true">·</span>
+                            <span data-i18n="protoNewLabel">Nuevo</span>
+                        </div>
+                        <h4>EstruturaTB</h4>
+                        <p data-i18n="protoEstruturaDesc">Plataforma web enfocada en estructura corporativa, organización y presencia digital en Tubarão.</p>
+                        <span class="prototype-link">https://estruturatb.vercel.app/ ↗</span>
+                    </a>
+                </div>
+            </div>
         </section>
+
+        <footer class="site-footer">
+            <span>© miguelbrice · Tubarão, Santa Catarina</span>
+            <nav aria-label="Enlaces del pie de página">
+                <a href="index.html" data-nav-link data-i18n="navHome">Inicio</a>
+                <a href="index.html#quien-soy" data-nav-link data-i18n="navAbout">Sobre mí</a>
+                <a href="services.html" data-nav-link data-i18n="navServices">Iniciativas y Servicios</a>
+            </nav>
+        </footer>
     </main>
 
     <script src="assets/js/router.js"></script>
     <script src="assets/js/app.js"></script>
+    <script type="module" src="assets/js/cosmos3d.js"></script>
 </body>
 </html>

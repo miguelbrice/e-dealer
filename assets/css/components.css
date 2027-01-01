@@ -1,1 +1,46 @@
-.pixel-avatar { display: none; }
+/* Complementary Tetris grid and utility styles */
+.glass-panel {
+    background: var(--surface);
+}
+
+.fine-print {
+    font-size: 0.88rem;
+    color: var(--muted);
+}
+
+.spaced-top {
+    margin-top: 20px;
+}
+
+.pixel-avatar {
+    display: none;
+}
+
+/* Fallback CSS Tetromino stack when WebGL is unavailable */
+.fallback-tetris {
+    display: grid;
+    grid-template-columns: repeat(4, 34px);
+    grid-template-rows: repeat(4, 34px);
+    gap: 4px;
+}
+
+.fallback-tetris span {
+    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+html[data-theme="light"] .fallback-tetris span {
+    border-color: rgba(15, 23, 42, 0.22);
+}
+
+.ft-empty {
+    background: transparent;
+    border-color: transparent !important;
+}
+
+.ft-cyan { background: var(--accent-cyan); }
+.ft-amber { background: var(--accent-amber); }
+.ft-violet { background: var(--accent-violet); }
+.ft-emerald { background: var(--accent-emerald); }
+.ft-cobalt { background: var(--accent-cobalt); }
+.ft-coral { background: var(--accent-coral); }
